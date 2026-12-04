@@ -32,19 +32,13 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* HEADER: TÍTULO A LA IZQUIERDA + LOGOS OFICIALES A LA DERECHA */
+    /* HEADER */
     header {
-      background: #FFFFFF;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 4px solid var(--coppel-blue);
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
-      gap: 20px;
-      flex-wrap: wrap;
+      background: #FFFFFF; padding: 14px 24px; display: flex;
+      justify-content: space-between; align-items: center;
+      border-bottom: 4px solid var(--coppel-blue); box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      gap: 20px; flex-wrap: wrap;
     }
-
     .header-left { display: flex; align-items: center; gap: 12px; }
     .accent-bar { width: 6px; height: 40px; background: var(--coppel-yellow); border-radius: 4px; flex-shrink: 0; }
     .event-title-box { display: flex; flex-direction: column; }
@@ -59,7 +53,7 @@
     .logo-pi { height: 52px; }
     .logos-divider { width: 2px; height: 38px; background-color: #E2E8F0; }
 
-    /* PANEL DE FILTROS EN CASCADA BIDIRECCIONAL */
+    /* FILTROS */
     .filters-wrapper {
       background: #FFFFFF; padding: 14px 20px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-bottom: 1px solid #E2E8F0; z-index: 35;
@@ -82,7 +76,6 @@
       font-size: 16px; color: var(--text-main); background-color: #fff; outline: none; width: 100%;
     }
     select:focus, input:focus { border-color: var(--coppel-blue); }
-
     .btn-reset {
       background-color: #E2E8F0; color: #1E293B; border: none; border-radius: 8px;
       padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; min-height: 43px; transition: background 0.2s;
@@ -91,8 +84,8 @@
 
     /* LAYOUT PRINCIPAL */
     .main-layout {
-      display: grid; grid-template-columns: 1fr 360px; gap: 16px;
-      padding: 16px 20px; flex: 1; max-width: 1660px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 350px; gap: 16px;
+      padding: 16px 20px; flex: 1; max-width: 1750px; width: 100%; margin: 0 auto;
     }
 
     .map-toolbar {
@@ -108,63 +101,107 @@
     }
     .btn-zoom:active { background: #E2E8F0; }
 
-    /* CONTENEDOR MAPA 2D CON LAS 18 COLUMNAS COMPLETAS */
+    /* CONTENEDOR MAPA 2D INTEGRAL */
     .map-container {
       background: #FFFFFF; border-radius: 0 0 14px 14px; padding: 14px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0;
     }
     .venue-grid-2d {
-      min-width: 1180px;
+      min-width: 1360px;
       display: flex; flex-direction: column; gap: 10px;
       border: 3px solid #64748B; border-radius: 12px; padding: 12px; background: #F8FAFC;
       transform: scale(var(--map-scale)); transform-origin: top left; transition: transform 0.2s ease;
     }
 
-    .perim-row { display: flex; gap: 3px; justify-content: space-between; }
-    .middle-section { display: grid; grid-template-columns: 70px 1fr 70px; gap: 8px; align-items: stretch; }
-    .side-col { display: flex; flex-direction: column; gap: 5px; justify-content: space-between; }
-    .center-arena { display: flex; flex-direction: column; gap: 10px; }
+    /* FILAS PERIMETRALES */
+    .perim-row { display: flex; gap: 2px; justify-content: space-between; }
+    .perim-row .room { flex: 1; min-width: 34px; font-size: 0.56rem; padding: 4px 1px; min-height: 32px; }
 
-    /* 18 COLUMNAS EXACTAS COMO EN EL PLANO OFICIAL */
-    .island-row {
+    /* SECCIÓN CENTRAL */
+    .middle-section { display: grid; grid-template-columns: 74px 1fr 74px; gap: 8px; align-items: stretch; }
+    .side-col { display: flex; flex-direction: column; gap: 4px; justify-content: space-between; }
+    .side-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .side-pair .room { font-size: 0.54rem; min-height: 28px; }
+    .center-arena { display: flex; flex-direction: column; gap: 8px; }
+
+    /* BLOQUES HORIZONTALES DE ISLAS (HERRADURAS + TORRES DE 9 SALAS) */
+    .island-strip {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    /* Grupo de herraduras grandes (4 filas x N columnas) */
+    .h-block {
       display: grid;
-      grid-template-columns: repeat(18, minmax(46px, 1fr));
-      gap: 4px;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 3px;
+      flex: 1;
+    }
+    .h-block.cols-1 { grid-template-columns: repeat(1, minmax(42px, 1fr)); flex: 0.55; }
+    .h-block.cols-2 { grid-template-columns: repeat(2, minmax(42px, 1fr)); flex: 1.1; }
+    .h-block.cols-6 { grid-template-columns: repeat(6, minmax(42px, 1fr)); flex: 3.3; }
+    .h-block.cols-8 { grid-template-columns: repeat(8, minmax(42px, 1fr)); flex: 4.4; }
+
+    /* Torre vertical de salas pequeñas (9 filas x 2 columnas) */
+    .v-tower {
+      display: grid;
+      grid-template-columns: repeat(2, 34px);
+      grid-template-rows: repeat(9, 1fr);
+      gap: 2px;
+      background: #E2E8F0;
+      padding: 2px;
+      border-radius: 5px;
+      border: 1px solid #94A3B8;
+    }
+    .v-tower .room {
+      min-height: 17px;
+      font-size: 0.52rem;
+      padding: 1px 0;
+      border-radius: 3px;
+    }
+    .v-tower .room.has-data::after {
+      width: 4px; height: 4px; margin-top: 1px;
     }
 
+    /* PASILLO CENTRAL CON SALAS 2-01..2-05 Y EA */
     .corridor-center {
-      display: flex; justify-content: space-around; align-items: center;
-      background: #E2E8F0; padding: 8px; border-radius: 8px;
-      font-weight: 700; font-size: 0.75rem; color: #334155; border: 1px dashed #94A3B8;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #E2E8F0; padding: 6px 10px; border-radius: 8px;
+      font-weight: 700; font-size: 0.7rem; color: #334155; border: 1px dashed #94A3B8;
+      gap: 6px;
     }
+    .corridor-room { min-width: 44px; min-height: 28px !important; font-size: 0.6rem !important; }
     .foro-box {
-      background: var(--coppel-navy); color: white; padding: 5px 14px; border-radius: 6px;
-      border-bottom: 3px solid var(--coppel-yellow);
+      background: var(--coppel-navy); color: white; padding: 5px 12px; border-radius: 6px;
+      border-bottom: 3px solid var(--coppel-yellow); white-space: nowrap;
     }
 
+    /* ESTILO GENERAL DE SALAS Y HERRADURAS */
     .room {
       background: #FFFFFF; border: 1.5px solid #94A3B8; border-radius: 5px;
-      padding: 5px 1px; text-align: center; font-size: 0.65rem; font-weight: 800;
+      padding: 4px 1px; text-align: center; font-size: 0.64rem; font-weight: 800;
       cursor: pointer; position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 36px; user-select: none;
+      min-height: 38px; user-select: none;
     }
-    .room:hover { transform: scale(1.09); z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .room:hover { transform: scale(1.12); z-index: 30; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
     .room.has-data::after {
       content: ''; width: 5px; height: 5px; background: #10B981; border-radius: 50%; margin-top: 2px;
     }
     .room.dimmed { opacity: 0.18; filter: grayscale(85%); }
     .room.highlighted {
-      outline: 3.5px solid var(--coppel-yellow); box-shadow: 0 0 16px rgba(13, 56, 224, 0.55);
-      transform: scale(1.07); z-index: 15;
+      outline: 3.5px solid var(--coppel-yellow); box-shadow: 0 0 16px rgba(13, 56, 224, 0.65);
+      transform: scale(1.08); z-index: 20;
     }
-    .room.selected { outline: 3.5px solid #DC2626; transform: scale(1.1); z-index: 25; }
+    .room.selected { outline: 3.5px solid #DC2626; transform: scale(1.12); z-index: 35; }
 
     .pin-badge {
       position: absolute; top: -6px; right: -4px;
       background: var(--coppel-yellow); color: #000; border: 1.5px solid #000; border-radius: 50%;
-      width: 16px; height: 16px; font-size: 0.58rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; font-size: 0.55rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; z-index: 5;
     }
 
     /* COLORES DE ZONA */
@@ -177,6 +214,7 @@
     .zone-digital   { background-color: #16A34A; border-color: #15803D; color: #FFFFFF; }
     .zone-aco-yellow{ background-color: #FEF08A; border-color: #CA8A04; color: #1E293B; }
     .zone-corresp   { background-color: #FFFBEB; border-color: #D97706; color: #1E293B; }
+    .zone-service   { background-color: #DCFCE7; border-color: #16A34A; color: #14532D; }
 
     /* PANEL LATERAL / BOTTOM SHEET */
     .sidebar { display: flex; flex-direction: column; gap: 14px; }
@@ -198,7 +236,7 @@
     .team-card strong { display: block; color: var(--coppel-navy); margin-bottom: 4px; font-size: 0.88rem; }
     .team-meta { font-size: 0.76rem; color: #475569; line-height: 1.4; }
     .empty-msg { font-size: 0.84rem; color: #64748B; text-align: center; padding: 16px 0; }
-    .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.64rem; font-weight: 800; padding: 6px 3px; border-radius: 6px; text-align: center; }
+    .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.62rem; font-weight: 800; padding: 6px 2px; border-radius: 6px; text-align: center; }
 
     @media (max-width: 1024px) {
       header { padding: 12px 16px; gap: 12px; }
@@ -227,7 +265,6 @@
   <div style="font-weight:700; font-size:0.95rem;">Cargando mapa oficial Q1 2027...</div>
 </div>
 
-<!-- ENCABEZADO -->
 <header>
   <div class="header-left">
     <div class="accent-bar"></div>
@@ -358,22 +395,28 @@
 
     <div class="map-container">
       <div class="venue-grid-2d" id="venueGrid">
+        <!-- PERÍMETRO SUPERIOR COMPLETO -->
         <div class="perim-row" id="topRow"></div>
+
+        <!-- ZONA CENTRAL -->
         <div class="middle-section">
           <div class="side-col" id="leftCol"></div>
+
           <div class="center-arena">
-            <div class="island-row" id="islandTop"></div>
-            <div class="corridor-center">
-              <span>ℹ️ MÓDULO DE INFO</span>
-              <span>☕ CAFÉ</span>
-              <span class="foro-box">FORO NORTE</span>
-              <span class="foro-box">FORO SUR</span>
-              <span>☕ CAFÉ</span>
-            </div>
-            <div class="island-row" id="islandBottom"></div>
+            <!-- ISLA SUPERIOR CON HERRADURAS Y TORRES VERTICALES -->
+            <div class="island-strip" id="islandTopStrip"></div>
+
+            <!-- PASILLO CENTRAL CON SALAS 2-01..2-05 Y EA -->
+            <div class="corridor-center" id="corridorCenter"></div>
+
+            <!-- ISLA INFERIOR CON HERRADURAS Y TORRES VERTICALES -->
+            <div class="island-strip" id="islandBottomStrip"></div>
           </div>
+
           <div class="side-col" id="rightCol"></div>
         </div>
+
+        <!-- PERÍMETRO INFERIOR COMPLETO -->
         <div class="perim-row" id="bottomRow"></div>
       </div>
     </div>
@@ -425,105 +468,207 @@
     "1-27": "24", "1-10": "25", "1-07": "26", "1-05": "27", "1-04": "28"
   };
 
-  // LAYOUT COMPLETO CON LAS 18 COLUMNAS DE HERRADURAS DEL PLANO OFICIAL
-  const LAYOUT = {
-    top: ["1-01","1-02","1-03","1-04","1-05","1-06","1-07","1-08","1-09","1-10","1-11","1-12","1-13","1-14","1-15","1-16","1-17","1-18","1-19","1-20","1-21","1-22","1-23","1-24","1-25","1-26","1-27","1-28","1-29"],
-    bottom: ["3-01","3-02","3-03","3-04","3-05","3-06","3-07","3-08","3-09","3-10","3-11","3-12","3-13","3-14","3-15","3-16","3-17","3-18","3-19","3-20","3-21","3-22","3-23","3-24","3-25","3-26","3-27"],
-    left: ["A-04","A-03","A-02","A-01","ENTRADA_NORTE","2-08","A-14","A-13"],
-    right: ["M-06","M-05","M-04","M-03","M-02","M-01","ENTRADA_SUR","M-07","M-08","M-09","M-10","M-11"],
-
-    // ISLA SUPERIOR: 4 FILAS x 18 COLUMNAS (72 HERRADURAS)
-    islandTop: [
-      // Fila 1
-      { id: "A-05", cls: "zone-argentina", zone: "Argentina" }, { id: "B-04", cls: "zone-argentina", zone: "Argentina" },
-      { id: "C-10", cls: "zone-argentina", zone: "Argentina" }, { id: "D-04", cls: "zone-argentina", zone: "Argentina" },
-      { id: "D-05", cls: "zone-argentina", zone: "Argentina" }, { id: "E-04", cls: "zone-argentina", zone: "Argentina" },
-      { id: "E-05", cls: "zone-argentina", zone: "Argentina" }, { id: "F-04", cls: "zone-argentina", zone: "Argentina" },
-      { id: "G-10", cls: "zone-ssff", zone: "SSFF" }, { id: "H-04", cls: "zone-ssff", zone: "SSFF" },
-      { id: "H-05", cls: "zone-ssff", zone: "SSFF" }, { id: "I-04", cls: "zone-ssff", zone: "SSFF" },
-      { id: "I-05", cls: "zone-ssff", zone: "SSFF" }, { id: "J-04", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-10", cls: "zone-ssff", zone: "SSFF" }, { id: "L-04", cls: "zone-ssff", zone: "SSFF" },
-      { id: "L-05", cls: "zone-ssff", zone: "SSFF" }, { id: "M-16", cls: "zone-ssff", zone: "SSFF" },
-
-      // Fila 2
-      { id: "A-06", cls: "zone-argentina", zone: "Argentina" }, { id: "B-03", cls: "zone-argentina", zone: "Argentina" },
-      { id: "C-11", cls: "zone-argentina", zone: "Argentina" }, { id: "D-03", cls: "zone-argentina", zone: "Argentina" },
-      { id: "D-06", cls: "zone-argentina", zone: "Argentina" }, { id: "E-03", cls: "zone-argentina", zone: "Argentina" },
-      { id: "E-06", cls: "zone-argentina", zone: "Argentina" }, { id: "F-03", cls: "zone-argentina", zone: "Argentina" },
-      { id: "G-11", cls: "zone-ssff", zone: "SSFF" }, { id: "H-03", cls: "zone-ssff", zone: "SSFF" },
-      { id: "H-06", cls: "zone-ssff", zone: "SSFF" }, { id: "I-03", cls: "zone-ssff", zone: "SSFF" },
-      { id: "I-06", cls: "zone-ssff", zone: "SSFF" }, { id: "J-03", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-11", cls: "zone-ssff", zone: "SSFF" }, { id: "L-03", cls: "zone-ssff", zone: "SSFF" },
-      { id: "L-06", cls: "zone-ssff", zone: "SSFF" }, { id: "M-17", cls: "zone-ssff", zone: "SSFF" },
-
-      // Fila 3
-      { id: "A-07", cls: "zone-argentina", zone: "Argentina" }, { id: "B-02", cls: "zone-argentina", zone: "Argentina" },
-      { id: "C-12", cls: "zone-argentina", zone: "Argentina" }, { id: "D-02", cls: "zone-argentina", zone: "Argentina" },
-      { id: "D-07", cls: "zone-argentina", zone: "Argentina" }, { id: "E-02", cls: "zone-argentina", zone: "Argentina" },
-      { id: "E-07", cls: "zone-argentina", zone: "Argentina" }, { id: "F-02", cls: "", zone: "General" },
-      { id: "G-12", cls: "zone-ssff", zone: "SSFF" }, { id: "H-02", cls: "zone-ssff", zone: "SSFF" },
-      { id: "H-07", cls: "zone-ssff", zone: "SSFF" }, { id: "I-02", cls: "zone-ssff", zone: "SSFF" },
-      { id: "I-07", cls: "zone-ssff", zone: "SSFF" }, { id: "J-02", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-12", cls: "zone-ssff", zone: "SSFF" }, { id: "L-02", cls: "zone-ssff", zone: "SSFF" },
-      { id: "L-07", cls: "zone-ssff", zone: "SSFF" }, { id: "M-18", cls: "zone-ssff", zone: "SSFF" },
-
-      // Fila 4
-      { id: "A-08", cls: "zone-argentina", zone: "Argentina" }, { id: "B-01", cls: "zone-argentina", zone: "Argentina" },
-      { id: "C-13", cls: "zone-argentina", zone: "Argentina" }, { id: "D-01", cls: "zone-argentina", zone: "Argentina" },
-      { id: "D-08", cls: "zone-argentina", zone: "Argentina" }, { id: "E-01", cls: "zone-argentina", zone: "Argentina" },
-      { id: "E-08", cls: "zone-argentina", zone: "Argentina" }, { id: "F-01", cls: "zone-cds", zone: "CDS" },
-      { id: "G-13", cls: "zone-ssff", zone: "SSFF" }, { id: "H-01", cls: "zone-ssff", zone: "SSFF" },
-      { id: "H-08", cls: "zone-ssff", zone: "SSFF" }, { id: "I-01", cls: "zone-ssff", zone: "SSFF" },
-      { id: "I-08", cls: "zone-ssff", zone: "SSFF" }, { id: "J-01", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-13", cls: "zone-ssff", zone: "SSFF" }, { id: "L-01", cls: "zone-ssff", zone: "SSFF" },
-      { id: "L-08", cls: "zone-ssff", zone: "SSFF" }, { id: "M-19", cls: "zone-ssff", zone: "SSFF" }
+  // PLANO COMPLETO 100% FIEL AL MAPA OFICIAL (HERRADURAS + TORRES VERTICALES + PERÍMETROS)
+  const FULL_PLAN = {
+    top: [
+      "S-104","S-102","S-101","S-105","S-106","S-107",
+      "1-01","1-02","1-03","1-04","1-05","1-06","1-07","1-08","1-09","1-10",
+      "1-11","1-12","1-13","1-14","1-15","1-16","1-17","1-18","1-19","1-20",
+      "1-21","1-22","1-23","1-24","1-25","1-26","1-27","1-28","1-29",
+      "S-207","S-206","S-205","S-203","S-201","S-204"
+    ],
+    bottom: [
+      "S-304","S-302","S-301","S-305","S-306","S-307",
+      "3-01","3-02","3-03","3-04","3-05","3-06","3-07","3-08","3-09","3-10",
+      "3-11","3-12","3-13","3-14","3-15","3-16","3-17","3-18","3-19","3-20",
+      "3-21","3-22","3-23","3-24","3-25","3-26","3-27",
+      "S-407","S-406","S-405","S-403","S-401","S-404"
+    ],
+    left: [
+      "A-04", "A-03", "A-02", "A-01",
+      ["2-06", "2-07"],
+      "ENTRADA_NORTE",
+      ["2-02", "2-01_N"],
+      "2-08",
+      "A-14", "A-13"
+    ],
+    right: [
+      "M-06", "M-05", "M-04", "M-03", "M-02", "M-01",
+      "ENTRADA_SUR",
+      "M-07", "M-08", "M-09", "M-10", "M-11"
     ],
 
-    // ISLA INFERIOR: 4 FILAS x 18 COLUMNAS (72 HERRADURAS - INCLUYE H-20 Y K-16)
-    islandBottom: [
-      // Fila 1
-      { id: "A-09", cls: "zone-legal", zone: "SC Legal" }, { id: "B-21", cls: "zone-desop", zone: "Des Op" },
-      { id: "B-14", cls: "zone-desop", zone: "Des Op" }, { id: "C-26", cls: "zone-desop", zone: "Des Op" },
-      { id: "D-09", cls: "", zone: "General" }, { id: "E-16", cls: "", zone: "General" },
-      { id: "E-09", cls: "", zone: "General" }, { id: "F-21", cls: "zone-tienda", zone: "Tienda" },
-      { id: "F-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-21", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "G-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-21", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "I-09", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-21", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "J-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-21", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-14", cls: "zone-ssff", zone: "SSFF" }, { id: "M-15", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+    // ISLA SUPERIOR: BLOQUES DE HERRADURAS + 3 TORRES DE 18 SALAS PEQUEÑAS
+    islandTopBlocks: [
+      // Bloque 1: 2 cols (Argentina)
+      {
+        type: "h-block", cols: 2,
+        cells: [
+          { id: "A-05", cls: "zone-argentina", zone: "Argentina" }, { id: "B-04", cls: "zone-argentina", zone: "Argentina" },
+          { id: "A-06", cls: "zone-argentina", zone: "Argentina" }, { id: "B-03", cls: "zone-argentina", zone: "Argentina" },
+          { id: "A-07", cls: "zone-argentina", zone: "Argentina" }, { id: "B-02", cls: "zone-argentina", zone: "Argentina" },
+          { id: "A-08", cls: "zone-argentina", zone: "Argentina" }, { id: "B-01", cls: "zone-argentina", zone: "Argentina" }
+        ]
+      },
+      // Torre 1: B-05..B-13 | C-01..C-09
+      {
+        type: "v-tower",
+        cells: [
+          "B-05","C-09", "B-06","C-08", "B-07","C-07", "B-08","C-06", "B-09","C-05",
+          "B-10","C-04", "B-11","C-03", "B-12","C-02", "B-13","C-01"
+        ]
+      },
+      // Bloque 2: 6 cols (Argentina + F-02 + CDS)
+      {
+        type: "h-block", cols: 6,
+        cells: [
+          { id: "C-10", cls: "zone-argentina", zone: "Argentina" }, { id: "D-04", cls: "zone-argentina", zone: "Argentina" },
+          { id: "D-05", cls: "zone-argentina", zone: "Argentina" }, { id: "E-04", cls: "zone-argentina", zone: "Argentina" },
+          { id: "E-05", cls: "zone-argentina", zone: "Argentina" }, { id: "F-04", cls: "zone-argentina", zone: "Argentina" },
 
-      // Fila 2 (H-20 y K-15)
-      { id: "A-10", cls: "zone-legal", zone: "SC Legal" }, { id: "B-20", cls: "zone-desop", zone: "Des Op" },
-      { id: "B-15", cls: "zone-desop", zone: "Des Op" }, { id: "C-25", cls: "zone-desop", zone: "Des Op" },
-      { id: "D-10", cls: "", zone: "General" }, { id: "E-15", cls: "", zone: "General" },
-      { id: "E-10", cls: "", zone: "General" }, { id: "F-20", cls: "zone-tienda", zone: "Tienda" },
-      { id: "F-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-20", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "G-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-20", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "I-10", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-20", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "J-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-20", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-15", cls: "zone-ssff", zone: "SSFF" }, { id: "M-14", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+          { id: "C-11", cls: "zone-argentina", zone: "Argentina" }, { id: "D-03", cls: "zone-argentina", zone: "Argentina" },
+          { id: "D-06", cls: "zone-argentina", zone: "Argentina" }, { id: "E-03", cls: "zone-argentina", zone: "Argentina" },
+          { id: "E-06", cls: "zone-argentina", zone: "Argentina" }, { id: "F-03", cls: "zone-argentina", zone: "Argentina" },
 
-      // Fila 3 (H-19 y K-16)
-      { id: "A-11", cls: "zone-legal", zone: "SC Legal" }, { id: "B-19", cls: "zone-desop", zone: "Des Op" },
-      { id: "B-16", cls: "zone-desop", zone: "Des Op" }, { id: "C-24", cls: "zone-desop", zone: "Des Op" },
-      { id: "D-11", cls: "", zone: "General" }, { id: "E-14", cls: "", zone: "General" },
-      { id: "E-11", cls: "", zone: "General" }, { id: "F-19", cls: "zone-tienda", zone: "Tienda" },
-      { id: "F-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-19", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "G-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-19", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "I-11", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-19", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "J-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-19", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-16", cls: "zone-ssff", zone: "SSFF" }, { id: "M-13", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+          { id: "C-12", cls: "zone-argentina", zone: "Argentina" }, { id: "D-02", cls: "zone-argentina", zone: "Argentina" },
+          { id: "D-07", cls: "zone-argentina", zone: "Argentina" }, { id: "E-02", cls: "zone-argentina", zone: "Argentina" },
+          { id: "E-07", cls: "zone-argentina", zone: "Argentina" }, { id: "F-02", cls: "", zone: "General" },
 
-      // Fila 4 (H-18 y K-17)
-      { id: "A-12", cls: "", zone: "General" }, { id: "B-18", cls: "zone-desop", zone: "Des Op" },
-      { id: "B-17", cls: "zone-desop", zone: "Des Op" }, { id: "C-23", cls: "zone-desop", zone: "Des Op" },
-      { id: "D-12", cls: "", zone: "General" }, { id: "E-13", cls: "", zone: "General" },
-      { id: "E-12", cls: "", zone: "General" }, { id: "F-18", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "F-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-18", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "G-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-18", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "I-12", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-18", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "J-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-18", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-17", cls: "zone-ssff", zone: "SSFF" }, { id: "M-12", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" }
+          { id: "C-13", cls: "zone-argentina", zone: "Argentina" }, { id: "D-01", cls: "zone-argentina", zone: "Argentina" },
+          { id: "D-08", cls: "zone-argentina", zone: "Argentina" }, { id: "E-01", cls: "zone-argentina", zone: "Argentina" },
+          { id: "E-08", cls: "zone-argentina", zone: "Argentina" }, { id: "F-01", cls: "zone-cds", zone: "CDS" }
+        ]
+      },
+      // Torre 2: F-05..F-13 | G-01..G-09
+      {
+        type: "v-tower",
+        cells: [
+          "F-05","G-09", "F-06","G-08", "F-07","G-07", "F-08","G-06", "F-09","G-05",
+          "F-10","G-04", "F-11","G-03", "F-12","G-02", "F-13","G-01"
+        ]
+      },
+      // Bloque 3: 6 cols (SSFF)
+      {
+        type: "h-block", cols: 6,
+        cells: [
+          { id: "G-10", cls: "zone-ssff", zone: "SSFF" }, { id: "H-04", cls: "zone-ssff", zone: "SSFF" },
+          { id: "H-05", cls: "zone-ssff", zone: "SSFF" }, { id: "I-04", cls: "zone-ssff", zone: "SSFF" },
+          { id: "I-05", cls: "zone-ssff", zone: "SSFF" }, { id: "J-04", cls: "zone-ssff", zone: "SSFF" },
+
+          { id: "G-11", cls: "zone-ssff", zone: "SSFF" }, { id: "H-03", cls: "zone-ssff", zone: "SSFF" },
+          { id: "H-06", cls: "zone-ssff", zone: "SSFF" }, { id: "I-03", cls: "zone-ssff", zone: "SSFF" },
+          { id: "I-06", cls: "zone-ssff", zone: "SSFF" }, { id: "J-03", cls: "zone-ssff", zone: "SSFF" },
+
+          { id: "G-12", cls: "zone-ssff", zone: "SSFF" }, { id: "H-02", cls: "zone-ssff", zone: "SSFF" },
+          { id: "H-07", cls: "zone-ssff", zone: "SSFF" }, { id: "I-02", cls: "zone-ssff", zone: "SSFF" },
+          { id: "I-07", cls: "zone-ssff", zone: "SSFF" }, { id: "J-02", cls: "zone-ssff", zone: "SSFF" },
+
+          { id: "G-13", cls: "zone-ssff", zone: "SSFF" }, { id: "H-01", cls: "zone-ssff", zone: "SSFF" },
+          { id: "H-08", cls: "zone-ssff", zone: "SSFF" }, { id: "I-01", cls: "zone-ssff", zone: "SSFF" },
+          { id: "I-08", cls: "zone-ssff", zone: "SSFF" }, { id: "J-01", cls: "zone-ssff", zone: "SSFF" }
+        ]
+      },
+      // Torre 3: J-05..J-13 | K-01..K-09
+      {
+        type: "v-tower",
+        cells: [
+          "J-05","K-09", "J-06","K-08", "J-07","K-07", "J-08","K-06", "J-09","K-05",
+          "J-10","K-04", "J-11","K-03", "J-12","K-02", "J-13","K-01"
+        ]
+      },
+      // Bloque 4: 4 cols (SSFF: K-10..K-13, L-01..L-08)
+      {
+        type: "h-block", cols: 3,
+        cells: [
+          { id: "K-10", cls: "zone-ssff", zone: "SSFF" }, { id: "L-04", cls: "zone-ssff", zone: "SSFF" }, { id: "L-05", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-11", cls: "zone-ssff", zone: "SSFF" }, { id: "L-03", cls: "zone-ssff", zone: "SSFF" }, { id: "L-06", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-12", cls: "zone-ssff", zone: "SSFF" }, { id: "L-02", cls: "zone-ssff", zone: "SSFF" }, { id: "L-07", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-13", cls: "zone-ssff", zone: "SSFF" }, { id: "L-01", cls: "zone-ssff", zone: "SSFF" }, { id: "L-08", cls: "zone-ssff", zone: "SSFF" }
+        ]
+      }
+    ],
+
+    // ISLA INFERIOR: BLOQUES DE HERRADURAS + 2 TORRES DE 18 SALAS PEQUEÑAS (INCLUYE H-20 Y K-16)
+    islandBottomBlocks: [
+      // Bloque 1: 4 cols (SC Legal + Des Op)
+      {
+        type: "h-block", cols: 4,
+        cells: [
+          { id: "A-09", cls: "zone-legal", zone: "SC Legal" }, { id: "B-21", cls: "zone-desop", zone: "Des Op" },
+          { id: "B-14", cls: "zone-desop", zone: "Des Op" }, { id: "C-26", cls: "zone-desop", zone: "Des Op" },
+
+          { id: "A-10", cls: "zone-legal", zone: "SC Legal" }, { id: "B-20", cls: "zone-desop", zone: "Des Op" },
+          { id: "B-15", cls: "zone-desop", zone: "Des Op" }, { id: "C-25", cls: "zone-desop", zone: "Des Op" },
+
+          { id: "A-11", cls: "zone-legal", zone: "SC Legal" }, { id: "B-19", cls: "zone-desop", zone: "Des Op" },
+          { id: "B-16", cls: "zone-desop", zone: "Des Op" }, { id: "C-24", cls: "zone-desop", zone: "Des Op" },
+
+          { id: "A-12", cls: "", zone: "General" }, { id: "B-18", cls: "zone-desop", zone: "Des Op" },
+          { id: "B-17", cls: "zone-desop", zone: "Des Op" }, { id: "C-23", cls: "zone-desop", zone: "Des Op" }
+        ]
+      },
+      // Torre 4: C-14..C-22 | D-13..D-21
+      {
+        type: "v-tower",
+        cells: [
+          "C-14","D-21", "C-15","D-20", "C-16","D-19", "C-17","D-18", "C-18","D-17",
+          "C-19","D-16", "C-20","D-15", "C-21","D-14", "C-22","D-13"
+        ]
+      },
+      // Bloque 2: 8 cols (D-09..D-12, E-09..E-16, Tienda F-19..F-21, Dir. Digital F-14..H-21)
+      {
+        type: "h-block", cols: 8,
+        cells: [
+          { id: "D-09", cls: "", zone: "General" }, { id: "E-16", cls: "", zone: "General" },
+          { id: "E-09", cls: "", zone: "General" }, { id: "F-21", cls: "zone-tienda", zone: "Tienda" },
+          { id: "F-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-21", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "G-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-21", cls: "zone-digital", zone: "Dir. Digital" },
+
+          { id: "D-10", cls: "", zone: "General" }, { id: "E-15", cls: "", zone: "General" },
+          { id: "E-10", cls: "", zone: "General" }, { id: "F-20", cls: "zone-tienda", zone: "Tienda" },
+          { id: "F-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-20", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "G-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-20", cls: "zone-digital", zone: "Dir. Digital" },
+
+          { id: "D-11", cls: "", zone: "General" }, { id: "E-14", cls: "", zone: "General" },
+          { id: "E-11", cls: "", zone: "General" }, { id: "F-19", cls: "zone-tienda", zone: "Tienda" },
+          { id: "F-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-19", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "G-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-19", cls: "zone-digital", zone: "Dir. Digital" },
+
+          { id: "D-12", cls: "", zone: "General" }, { id: "E-13", cls: "", zone: "General" },
+          { id: "E-12", cls: "", zone: "General" }, { id: "F-18", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "F-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-18", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "G-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-18", cls: "zone-digital", zone: "Dir. Digital" }
+        ]
+      },
+      // Torre 5: H-09..H-17 | I-13..I-21
+      {
+        type: "v-tower",
+        cells: [
+          "H-09","I-21", "H-10","I-20", "H-11","I-19", "H-12","I-18", "H-13","I-17",
+          "H-14","I-16", "H-15","I-15", "H-16","I-14", "H-17","I-13"
+        ]
+      },
+      // Bloque 3: 6 cols (Dir. Digital I-09..J-21 + SSFF K-14..K-21 + ACO M-12..M-15)
+      {
+        type: "h-block", cols: 6,
+        cells: [
+          { id: "I-09", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-21", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "J-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-21", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-14", cls: "zone-ssff", zone: "SSFF" }, { id: "M-15", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+          { id: "I-10", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-20", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "J-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-20", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-15", cls: "zone-ssff", zone: "SSFF" }, { id: "M-14", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+          { id: "I-11", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-19", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "J-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-19", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-16", cls: "zone-ssff", zone: "SSFF" }, { id: "M-13", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+          { id: "I-12", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-18", cls: "zone-digital", zone: "Dir. Digital" },
+          { id: "J-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-18", cls: "zone-ssff", zone: "SSFF" },
+          { id: "K-17", cls: "zone-ssff", zone: "SSFF" }, { id: "M-12", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" }
+        ]
+      }
     ]
   };
 
@@ -550,13 +695,12 @@
   };
 
   function zoomMap(delta) {
-    currentScale = Math.max(0.65, Math.min(1.5, currentScale + delta));
+    currentScale = Math.max(0.6, Math.min(1.5, currentScale + delta));
     document.documentElement.style.setProperty('--map-scale', currentScale);
   }
 
   function switchFilterMode(mode) {
     activeMode = mode;
-
     document.getElementById('tabEquipo').className = `tab-btn ${mode === 'EQUIPO' ? 'active-equipo' : ''}`;
     document.getElementById('tabAco').className = `tab-btn ${mode === 'ACO' ? 'active-aco' : ''}`;
     document.getElementById('tabAll').className = `tab-btn ${mode === 'ALL' ? 'active-all' : ''}`;
@@ -597,11 +741,7 @@
       sel.appendChild(opt);
     });
 
-    if (preserveValue && unique.includes(preserveValue)) {
-      sel.value = preserveValue;
-    } else {
-      sel.value = "";
-    }
+    sel.value = (preserveValue && unique.includes(preserveValue)) ? preserveValue : "";
   }
 
   function fillDatalist(listId, itemsArray) {
@@ -620,17 +760,11 @@
     const epicaPrev = document.getElementById('eqEpica').value;
     const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
 
-    const epicasFiltradas = equipos
-      .filter(e => !areaSel || e.areaDireccion === areaSel)
-      .map(e => e.detalleSecundario);
-
+    const epicasFiltradas = equipos.filter(e => !areaSel || e.areaDireccion === areaSel).map(e => e.detalleSecundario);
     fillSelect('eqEpica', epicasFiltradas, epicaPrev);
 
     const epicaActual = document.getElementById('eqEpica').value;
-    const subset = equipos.filter(e =>
-      (!areaSel || e.areaDireccion === areaSel) &&
-      (!epicaActual || e.detalleSecundario === epicaActual)
-    );
+    const subset = equipos.filter(e => (!areaSel || e.areaDireccion === areaSel) && (!epicaActual || e.detalleSecundario === epicaActual));
     fillDatalist('eqDatalist', subset.map(e => `${e.nombrePrincipal} (${e.sala})`));
     applyFilters();
   }
@@ -641,9 +775,7 @@
     const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
 
     if (epicaSel) {
-      const areasDeEsaEpica = Array.from(new Set(
-        equipos.filter(e => e.detalleSecundario === epicaSel).map(e => e.areaDireccion).filter(Boolean)
-      ));
+      const areasDeEsaEpica = Array.from(new Set(equipos.filter(e => e.detalleSecundario === epicaSel).map(e => e.areaDireccion).filter(Boolean)));
       const areaDestino = areasDeEsaEpica.length === 1 ? areasDeEsaEpica[0] : areaPrev;
       fillSelect('eqArea', areasDeEsaEpica, areaDestino);
     } else {
@@ -651,10 +783,7 @@
     }
 
     const areaActual = document.getElementById('eqArea').value;
-    const subset = equipos.filter(e =>
-      (!areaActual || e.areaDireccion === areaActual) &&
-      (!epicaSel || e.detalleSecundario === epicaSel)
-    );
+    const subset = equipos.filter(e => (!areaActual || e.areaDireccion === areaActual) && (!epicaSel || e.detalleSecundario === epicaSel));
     fillDatalist('eqDatalist', subset.map(e => `${e.nombrePrincipal} (${e.sala})`));
     applyFilters();
   }
@@ -664,17 +793,11 @@
     const repPrev = document.getElementById('acoRep').value;
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
 
-    const repsFiltrados = acos
-      .filter(a => !dirSel || a.areaDireccion === dirSel)
-      .map(a => a.detalleSecundario);
-
+    const repsFiltrados = acos.filter(a => !dirSel || a.areaDireccion === dirSel).map(a => a.detalleSecundario);
     fillSelect('acoRep', repsFiltrados, repPrev);
 
     const repActual = document.getElementById('acoRep').value;
-    const subset = acos.filter(a =>
-      (!dirSel || a.areaDireccion === dirSel) &&
-      (!repActual || a.detalleSecundario === repActual)
-    );
+    const subset = acos.filter(a => (!dirSel || a.areaDireccion === dirSel) && (!repActual || a.detalleSecundario === repActual));
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
   }
@@ -685,9 +808,7 @@
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
 
     if (repSel) {
-      const dirsDeEseRep = Array.from(new Set(
-        acos.filter(a => a.detalleSecundario === repSel).map(a => a.areaDireccion).filter(Boolean)
-      ));
+      const dirsDeEseRep = Array.from(new Set(acos.filter(a => a.detalleSecundario === repSel).map(a => a.areaDireccion).filter(Boolean)));
       const dirDestino = dirsDeEseRep.length === 1 ? dirsDeEseRep[0] : dirPrev;
       fillSelect('acoDireccion', dirsDeEseRep, dirDestino);
     } else {
@@ -695,22 +816,22 @@
     }
 
     const dirActual = document.getElementById('acoDireccion').value;
-    const subset = acos.filter(a =>
-      (!dirActual || a.areaDireccion === dirActual) &&
-      (!repSel || a.detalleSecundario === repSel)
-    );
+    const subset = acos.filter(a => (!dirActual || a.areaDireccion === dirActual) && (!repSel || a.detalleSecundario === repSel));
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
   }
 
   function createRoomElement(id, extraClass = "", zoneName = "") {
-    const items = EVENT_DATA.filter(d => d.sala === id);
-    const pin = PINS_MAP[id];
+    const cleanId = id.replace('_N', '');
+    const items = EVENT_DATA.filter(d => d.sala === cleanId);
+    const pin = PINS_MAP[cleanId];
+    const isService = cleanId.startsWith('S-');
+
     const div = document.createElement('div');
-    div.className = `room ${extraClass} ${pin && !extraClass ? 'zone-corresp' : ''} ${items.length > 0 ? 'has-data' : ''}`;
-    div.dataset.sala = id;
-    div.dataset.zone = zoneName || (pin ? "Áreas Corresponsable" : "General");
-    div.textContent = id;
+    div.className = `room ${extraClass} ${isService && !extraClass ? 'zone-service' : ''} ${pin && !extraClass ? 'zone-corresp' : ''} ${items.length > 0 ? 'has-data' : ''}`;
+    div.dataset.sala = cleanId;
+    div.dataset.zone = zoneName || (pin ? "Áreas Corresponsable" : (isService ? "Servicios / Apoyo" : "General"));
+    div.textContent = cleanId;
 
     if (pin) {
       const badge = document.createElement('span');
@@ -719,26 +840,48 @@
       div.appendChild(badge);
     }
 
-    div.onclick = () => selectRoom(id, div.dataset.zone);
+    div.onclick = () => selectRoom(cleanId, div.dataset.zone);
     return div;
   }
 
-  function renderMap() {
-    LAYOUT.top.forEach(id => document.getElementById('topRow').appendChild(createRoomElement(id)));
-    LAYOUT.bottom.forEach(id => document.getElementById('bottomRow').appendChild(createRoomElement(id)));
+  function renderIslandBlocks(blocksArray, containerId) {
+    const container = document.getElementById(containerId);
+    blocksArray.forEach(block => {
+      if (block.type === "h-block") {
+        const div = document.createElement('div');
+        div.className = `h-block cols-${block.cols}`;
+        block.cells.forEach(c => div.appendChild(createRoomElement(c.id, c.cls, c.zone)));
+        container.appendChild(div);
+      } else if (block.type === "v-tower") {
+        const div = document.createElement('div');
+        div.className = 'v-tower';
+        block.cells.forEach(id => div.appendChild(createRoomElement(id, "", "Sala de Pasillo")));
+        container.appendChild(div);
+      }
+    });
+  }
 
-    LAYOUT.left.forEach(id => {
-      if (id === "ENTRADA_NORTE") {
+  function renderMap() {
+    FULL_PLAN.top.forEach(id => document.getElementById('topRow').appendChild(createRoomElement(id)));
+    FULL_PLAN.bottom.forEach(id => document.getElementById('bottomRow').appendChild(createRoomElement(id)));
+
+    FULL_PLAN.left.forEach(entry => {
+      if (Array.isArray(entry)) {
+        const pair = document.createElement('div');
+        pair.className = 'side-pair';
+        entry.forEach(subId => pair.appendChild(createRoomElement(subId, "", "Sala Lateral")));
+        document.getElementById('leftCol').appendChild(pair);
+      } else if (entry === "ENTRADA_NORTE") {
         const tag = document.createElement('div');
         tag.className = 'entrance-tag';
         tag.innerHTML = '⬅️ ENTRADA<br>NORTE';
         document.getElementById('leftCol').appendChild(tag);
       } else {
-        document.getElementById('leftCol').appendChild(createRoomElement(id, id === "2-08" ? "zone-legal" : "", id === "2-08" ? "SC Legal" : ""));
+        document.getElementById('leftCol').appendChild(createRoomElement(entry, entry === "2-08" ? "zone-legal" : "", entry === "2-08" ? "SC Legal" : ""));
       }
     });
 
-    LAYOUT.right.forEach(id => {
+    FULL_PLAN.right.forEach(id => {
       if (id === "ENTRADA_SUR") {
         const tag = document.createElement('div');
         tag.className = 'entrance-tag';
@@ -749,8 +892,22 @@
       }
     });
 
-    LAYOUT.islandTop.forEach(r => document.getElementById('islandTop').appendChild(createRoomElement(r.id, r.cls, r.zone)));
-    LAYOUT.islandBottom.forEach(r => document.getElementById('islandBottom').appendChild(createRoomElement(r.id, r.cls, r.zone)));
+    // Pasillo central con salas 2-01, 2-02, 2-03, 2-04, 2-05 y EA
+    const corr = document.getElementById('corridorCenter');
+    corr.innerHTML = `<span>ℹ️ MÓDULO INFO</span><span>☕ CAFÉ</span>`;
+    corr.appendChild(createRoomElement("2-01", "corridor-room", "Pasillo Central"));
+    corr.appendChild(createRoomElement("2-02", "corridor-room", "Pasillo Central"));
+    corr.appendChild(createRoomElement("2-03", "corridor-room", "Pasillo Central"));
+    const ea = createRoomElement("EA", "corridor-room zone-cds", "Escenario / Audio");
+    corr.appendChild(ea);
+    const fn = document.createElement('span'); fn.className = 'foro-box'; fn.textContent = 'FORO NORTE'; corr.appendChild(fn);
+    const fs = document.createElement('span'); fs.className = 'foro-box'; fs.textContent = 'FORO SUR'; corr.appendChild(fs);
+    corr.appendChild(createRoomElement("2-04", "corridor-room", "Pasillo Central"));
+    corr.appendChild(createRoomElement("2-05", "corridor-room", "Pasillo Central"));
+    const cafe2 = document.createElement('span'); cafe2.textContent = '☕ CAFÉ'; corr.appendChild(cafe2);
+
+    renderIslandBlocks(FULL_PLAN.islandTopBlocks, 'islandTopStrip');
+    renderIslandBlocks(FULL_PLAN.islandBottomBlocks, 'islandBottomStrip');
   }
 
   function openMobileSheet() { document.getElementById('detailCard').classList.add('mobile-active'); }
@@ -801,7 +958,7 @@
       return;
     }
 
-    let html = `<div style="margin-bottom:10px; font-weight:800; color:#041E42;">Herradura ${salaId}${pin} — ${items.length} registro(s)</div>`;
+    let html = `<div style="margin-bottom:10px; font-weight:800; color:#041E42;">Herradura / Sala ${salaId}${pin} — ${items.length} registro(s)</div>`;
     items.forEach(t => { html += renderCardHTML(t, false); });
     container.innerHTML = html;
     openMobileSheet();
