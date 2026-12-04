@@ -84,7 +84,7 @@
 
     /* LAYOUT PRINCIPAL PROPORCIONADO */
     .main-layout {
-      display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 14px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px;
       padding: 12px 16px; flex: 1; max-width: 100%; width: 100%; margin: 0 auto;
     }
 
@@ -107,7 +107,7 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0;
     }
     .venue-grid-2d {
-      width: 1030px; /* Tamaño ideal para caber de un vistazo en laptops/monitores */
+      width: 1030px;
       display: flex; flex-direction: column; gap: 7px;
       border: 2.5px solid #64748B; border-radius: 10px; padding: 9px; background: #F8FAFC;
       transform: scale(var(--map-scale)); transform-origin: top left; transition: transform 0.2s ease;
@@ -124,28 +124,15 @@
     .side-pair .room { font-size: 0.46rem; min-height: 22px; border-width: 1px; }
     .center-arena { display: flex; flex-direction: column; gap: 6px; }
 
-    /* BLOQUES HORIZONTALES DE ISLAS */
-    .island-strip {
-      display: flex;
-      gap: 4px;
-      align-items: stretch;
-      justify-content: space-between;
-    }
+    .island-strip { display: flex; gap: 4px; align-items: stretch; justify-content: space-between; }
 
-    /* Herraduras grandes (4 filas x N columnas compactas) */
-    .h-block {
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
-      gap: 2px;
-      flex: 1;
-    }
+    .h-block { display: grid; grid-template-rows: repeat(4, 1fr); gap: 2px; flex: 1; }
     .h-block.cols-2 { grid-template-columns: repeat(2, 1fr); flex: 2; }
     .h-block.cols-3 { grid-template-columns: repeat(3, 1fr); flex: 3; }
     .h-block.cols-4 { grid-template-columns: repeat(4, 1fr); flex: 4; }
     .h-block.cols-6 { grid-template-columns: repeat(6, 1fr); flex: 6; }
     .h-block.cols-8 { grid-template-columns: repeat(8, 1fr); flex: 8; }
 
-    /* Torres verticales de salas pequeñas (9 filas x 2 columnas compactas) */
     .v-tower {
       display: grid;
       grid-template-columns: repeat(2, 26px);
@@ -157,23 +144,13 @@
       border: 1px solid #94A3B8;
       flex-shrink: 0;
     }
-    .v-tower .room {
-      min-height: 14px;
-      font-size: 0.45rem;
-      padding: 0;
-      border-radius: 2px;
-      border-width: 1px;
-    }
-    .v-tower .room.has-data::after {
-      width: 3.5px; height: 3.5px; margin-top: 1px;
-    }
+    .v-tower .room { min-height: 14px; font-size: 0.45rem; padding: 0; border-radius: 2px; border-width: 1px; }
+    .v-tower .room.has-data::after { width: 3.5px; height: 3.5px; margin-top: 1px; }
 
-    /* PASILLO CENTRAL */
     .corridor-center {
       display: flex; justify-content: space-between; align-items: center;
       background: #E2E8F0; padding: 5px 8px; border-radius: 6px;
-      font-weight: 700; font-size: 0.62rem; color: #334155; border: 1px dashed #94A3B8;
-      gap: 4px;
+      font-weight: 700; font-size: 0.62rem; color: #334155; border: 1px dashed #94A3B8; gap: 4px;
     }
     .corridor-room { min-width: 34px; min-height: 22px !important; font-size: 0.52rem !important; border-width: 1px !important; }
     .foro-box {
@@ -181,7 +158,6 @@
       border-bottom: 2.5px solid var(--coppel-yellow); white-space: nowrap; font-size: 0.62rem;
     }
 
-    /* CELDAS DE HERRADURAS */
     .room {
       background: #FFFFFF; border: 1.5px solid #94A3B8; border-radius: 4px;
       padding: 3px 1px; text-align: center; font-size: 0.56rem; font-weight: 800;
@@ -190,14 +166,9 @@
       min-height: 31px; user-select: none; letter-spacing: -0.2px;
     }
     .room:hover { transform: scale(1.22); z-index: 30; box-shadow: 0 4px 12px rgba(0,0,0,0.28); }
-    .room.has-data::after {
-      content: ''; width: 4.5px; height: 4.5px; background: #10B981; border-radius: 50%; margin-top: 1.5px;
-    }
+    .room.has-data::after { content: ''; width: 4.5px; height: 4.5px; background: #10B981; border-radius: 50%; margin-top: 1.5px; }
     .room.dimmed { opacity: 0.18; filter: grayscale(85%); }
-    .room.highlighted {
-      outline: 3px solid var(--coppel-yellow); box-shadow: 0 0 14px rgba(13, 56, 224, 0.7);
-      transform: scale(1.12); z-index: 20;
-    }
+    .room.highlighted { outline: 3px solid var(--coppel-yellow); box-shadow: 0 0 14px rgba(13, 56, 224, 0.7); transform: scale(1.12); z-index: 20; }
     .room.selected { outline: 3px solid #DC2626; transform: scale(1.18); z-index: 35; }
 
     .pin-badge {
@@ -237,7 +208,8 @@
     .badge-aco { background: #FEF08A; color: #854D0E; }
 
     .team-card strong { display: block; color: var(--coppel-navy); margin-bottom: 3px; font-size: 0.84rem; }
-    .team-meta { font-size: 0.73rem; color: #475569; line-height: 1.35; }
+    .team-meta { font-size: 0.73rem; color: #475569; line-height: 1.4; }
+    .rep-list { margin: 4px 0 0 16px; padding: 0; color: #334155; font-size: 0.72rem; line-height: 1.45; }
     .empty-msg { font-size: 0.8rem; color: #64748B; text-align: center; padding: 14px 0; }
     .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.54rem; font-weight: 800; padding: 5px 2px; border-radius: 5px; text-align: center; }
 
@@ -464,6 +436,38 @@
     "1-27": "24", "1-10": "25", "1-07": "26", "1-05": "27", "1-04": "28"
   };
 
+  // FUNCIÓN INTELIGENTE PARA DIVIDIR MÚLTIPLES REPRESENTANTES EN UNA MISMA CELDA
+  function parseRepresentantes(rawText) {
+    if (!rawText) return [];
+    const str = String(rawText).trim();
+    if (!str || str.toLowerCase() === "sin representante") return [];
+
+    // 1. Si vienen separados por saltos de línea, comas, punto y coma, viñetas o barras
+    if (/[\r\n,;|•\/]/.test(str)) {
+      return str
+        .split(/[\r\n,;|•\/]+/)
+        .map(s => s.replace(/^[-*\d.)\s]+/, '').trim())
+        .filter(Boolean);
+    }
+
+    // 2. Si en el Excel vienen pegados con espacios en una sola línea (ej. 3 o 4 palabras por persona)
+    const words = str.split(/\s+/).filter(Boolean);
+    if (words.length >= 6) {
+      const names = [];
+      for (let i = 0; i < words.length; i += 4) {
+        if (words.length - i === 5) {
+          names.push(words.slice(i, i + 3).join(' '));
+          names.push(words.slice(i + 3, i + 5).join(' '));
+          break;
+        }
+        names.push(words.slice(i, i + 4).join(' '));
+      }
+      return names;
+    }
+
+    return [str];
+  }
+
   const FULL_PLAN = {
     top: [
       "S-104","S-102","S-101","S-105","S-106","S-107",
@@ -631,7 +635,11 @@
     if (response && response.error) {
       alert(response.error);
     } else {
-      EVENT_DATA = (response && response.registros) || [];
+      const raw = (response && response.registros) || [];
+      EVENT_DATA = raw.map(item => ({
+        ...item,
+        representantesList: item.tipo === "ACO" ? parseRepresentantes(item.detalleSecundario) : []
+      }));
     }
     populateIndependentFilters();
     renderMap();
@@ -696,8 +704,10 @@
     fillSelect('eqEpica', equipos.map(e => e.detalleSecundario), "");
     fillDatalist('eqDatalist', equipos.map(e => `${e.nombrePrincipal} (${e.sala})`));
 
+    // Desplegable de Representantes individuales (separados limpiamente)
+    const allIndividualReps = acos.flatMap(a => a.representantesList);
     fillSelect('acoDireccion', acos.map(a => a.areaDireccion), "");
-    fillSelect('acoRep', acos.map(a => a.detalleSecundario), "");
+    fillSelect('acoRep', allIndividualReps, "");
     fillDatalist('acoDatalist', acos.map(a => `${a.nombrePrincipal} (${a.sala})`));
 
     fillDatalist('allDatalist', EVENT_DATA.map(x => `${x.nombrePrincipal} [${x.tipo} - ${x.sala}]`));
@@ -764,16 +774,23 @@
     applyFilters();
   }
 
+  // CASCADA BIDIRECCIONAL PARA ACOS CON REPRESENTANTES INDIVIDUALES
   function onAcoDireccionChange() {
     const dirSel = document.getElementById('acoDireccion').value;
     const repPrev = document.getElementById('acoRep').value;
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
 
-    const repsFiltrados = acos.filter(a => !dirSel || a.areaDireccion === dirSel).map(a => a.detalleSecundario);
+    const repsFiltrados = acos
+      .filter(a => !dirSel || a.areaDireccion === dirSel)
+      .flatMap(a => a.representantesList);
+
     fillSelect('acoRep', repsFiltrados, repPrev);
 
     const repActual = document.getElementById('acoRep').value;
-    const subset = acos.filter(a => (!dirSel || a.areaDireccion === dirSel) && (!repActual || a.detalleSecundario === repActual));
+    const subset = acos.filter(a =>
+      (!dirSel || a.areaDireccion === dirSel) &&
+      (!repActual || a.representantesList.includes(repActual))
+    );
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
   }
@@ -784,7 +801,9 @@
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
 
     if (repSel) {
-      const dirsDeEseRep = Array.from(new Set(acos.filter(a => a.detalleSecundario === repSel).map(a => a.areaDireccion).filter(Boolean)));
+      const dirsDeEseRep = Array.from(new Set(
+        acos.filter(a => a.representantesList.includes(repSel)).map(a => a.areaDireccion).filter(Boolean)
+      ));
       const dirDestino = dirsDeEseRep.length === 1 ? dirsDeEseRep[0] : dirPrev;
       fillSelect('acoDireccion', dirsDeEseRep, dirDestino);
     } else {
@@ -792,7 +811,10 @@
     }
 
     const dirActual = document.getElementById('acoDireccion').value;
-    const subset = acos.filter(a => (!dirActual || a.areaDireccion === dirActual) && (!repSel || a.detalleSecundario === repSel));
+    const subset = acos.filter(a =>
+      (!dirActual || a.areaDireccion === dirActual) &&
+      (!repSel || a.representantesList.includes(repSel))
+    );
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
   }
@@ -897,15 +919,27 @@
       : `<span class="badge-type badge-equipo">Equipo PI Planning</span>`;
 
     const labelArea = isAco ? "Dirección" : "Área de Negocio";
-    const labelSec = isAco ? "Representante" : "Épica";
     const prefixSala = showSala ? `[${t.sala}] ` : "";
+
+    let secHtml = "";
+    if (isAco) {
+      if (t.representantesList && t.representantesList.length > 1) {
+        const lis = t.representantesList.map(r => `<li>${r}</li>`).join('');
+        secHtml = `<div class="team-meta">🎯 <b>Representantes (${t.representantesList.length}):</b><ul class="rep-list">${lis}</ul></div>`;
+      } else {
+        const singleRep = (t.representantesList && t.representantesList[0]) || t.detalleSecundario;
+        secHtml = `<div class="team-meta">🎯 <b>Representante:</b> ${singleRep}</div>`;
+      }
+    } else {
+      secHtml = `<div class="team-meta">🎯 <b>Épica:</b> ${t.detalleSecundario}</div>`;
+    }
 
     return `
       <div class="team-card ${isAco ? 'is-aco' : ''}" style="${showSala ? 'cursor:pointer;' : ''}" ${showSala ? `onclick="selectRoom('${t.sala}', '')"` : ''}>
         ${badge}
         <strong>${prefixSala}${t.nombrePrincipal}</strong>
         <div class="team-meta">🏢 <b>${labelArea}:</b> ${t.areaDireccion}</div>
-        <div class="team-meta">🎯 <b>${labelSec}:</b> ${t.detalleSecundario}</div>
+        ${secHtml}
       </div>`;
   }
 
@@ -963,7 +997,7 @@
       }
     } else if (activeMode === "ACO") {
       const dirVal = document.getElementById('acoDireccion').value.toLowerCase();
-      const repVal = document.getElementById('acoRep').value.toLowerCase();
+      const repVal = document.getElementById('acoRep').value;
       const rawSearch = document.getElementById('acoSearchInput').value.toLowerCase().trim();
       const cleanSearch = rawSearch.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
@@ -972,12 +1006,12 @@
         matched = EVENT_DATA.filter(item =>
           item.tipo === "ACO" &&
           (!dirVal || item.areaDireccion.toLowerCase() === dirVal) &&
-          (!repVal || item.detalleSecundario.toLowerCase() === repVal) &&
+          (!repVal || item.representantesList.includes(repVal)) &&
           (!cleanSearch ||
             item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
             item.sala.toLowerCase().includes(cleanSearch) ||
             item.areaDireccion.toLowerCase().includes(cleanSearch) ||
-            item.detalleSecundario.toLowerCase().includes(cleanSearch))
+            item.representantesList.some(r => r.toLowerCase().includes(cleanSearch)))
         );
       }
     } else {
@@ -989,7 +1023,8 @@
           item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
           item.sala.toLowerCase().includes(cleanSearch) ||
           item.areaDireccion.toLowerCase().includes(cleanSearch) ||
-          item.detalleSecundario.toLowerCase().includes(cleanSearch)
+          item.detalleSecundario.toLowerCase().includes(cleanSearch) ||
+          (item.representantesList && item.representantesList.some(r => r.toLowerCase().includes(cleanSearch)))
         );
       }
     }
