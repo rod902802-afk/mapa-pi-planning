@@ -85,7 +85,7 @@
       margin-left: 6px;
     }
 
-    /* CONTENEDOR DE LOGOS A LA DERECHA (SIN ESTIRAMIENTO) */
+    /* CONTENEDOR DE LOGOS A LA DERECHA */
     .header-logos-right {
       display: flex;
       align-items: center;
@@ -114,7 +114,7 @@
       background-color: #E2E8F0;
     }
 
-    /* PANEL DE FILTROS INDEPENDIENTES */
+    /* PANEL DE FILTROS EN CASCADA */
     .filters-wrapper {
       background: #FFFFFF;
       padding: 14px 20px;
@@ -419,7 +419,7 @@
   </div>
 </header>
 
-<!-- PANEL DE FILTROS INDEPENDIENTES -->
+<!-- PANEL DE FILTROS EN CASCADA BIDIRECCIONAL -->
 <div class="filters-wrapper">
   <div class="mode-tabs">
     <span class="mode-label">Filtrar por categoría:</span>
@@ -428,17 +428,17 @@
     <button class="tab-btn" id="tabAll" onclick="switchFilterMode('ALL')">🌐 Todos</button>
   </div>
 
-  <!-- FILTROS INDEPENDIENTES PARA EQUIPOS -->
+  <!-- FILTROS ENLAZADOS PARA EQUIPOS -->
   <div class="controls-grid" id="panelFiltrosEquipo">
     <div class="filter-group">
       <label for="eqArea">Área de Negocio</label>
-      <select id="eqArea" onchange="onEquipoFilterChange()">
+      <select id="eqArea" onchange="onEquipoAreaChange()">
         <option value="">Todas las Áreas de Negocio</option>
       </select>
     </div>
     <div class="filter-group">
       <label for="eqEpica">Nombre de la Épica</label>
-      <select id="eqEpica" onchange="onEquipoFilterChange()">
+      <select id="eqEpica" onchange="onEquipoEpicaChange()">
         <option value="">Todas las Épicas</option>
       </select>
     </div>
@@ -450,17 +450,17 @@
     <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Filtros</button>
   </div>
 
-  <!-- FILTROS INDEPENDIENTES PARA ACOS -->
+  <!-- FILTROS ENLAZADOS PARA ACOS -->
   <div class="controls-grid" id="panelFiltrosAco" style="display:none;">
     <div class="filter-group">
       <label for="acoDireccion">Dirección</label>
-      <select id="acoDireccion" onchange="onAcoFilterChange()">
+      <select id="acoDireccion" onchange="onAcoDireccionChange()">
         <option value="">Todas las Direcciones</option>
       </select>
     </div>
     <div class="filter-group">
       <label for="acoRep">Representante</label>
-      <select id="acoRep" onchange="onAcoFilterChange()">
+      <select id="acoRep" onchange="onAcoRepChange()">
         <option value="">Todos los Representantes</option>
       </select>
     </div>
@@ -547,7 +547,6 @@
 </div>
 
 <script>
-  // URL OFICIAL DE TU APPS SCRIPT CONFIGURADA
   const API_URL = "https://script.google.com/macros/s/AKfycbw0Iupv90qx2y8SyWFqhfkp4dIpjtVVQfT4A0hDZ-ueVDaYeXa-_iNhPDVeJdiQ6GLeHA/exec";
 
   let EVENT_DATA = [];
@@ -629,7 +628,6 @@
     ]
   };
 
-  // CARGA VIA JSONP (SIN BLOQUEOS CORS)
   window.cargarDatosMapa = function(response) {
     if (response && response.error) {
       alert(response.error);
@@ -675,18 +673,18 @@
     const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
 
-    fillSelect('eqArea', equipos.map(e => e.areaDireccion));
-    fillSelect('eqEpica', equipos.map(e => e.detalleSecundario));
+    fillSelect('eqArea', equipos.map(e => e.areaDireccion), "");
+    fillSelect('eqEpica', equipos.map(e => e.detalleSecundario), "");
     fillDatalist('eqDatalist', equipos.map(e => `${e.nombrePrincipal} (${e.sala})`));
 
-    fillSelect('acoDireccion', acos.map(a => a.areaDireccion));
-    fillSelect('acoRep', acos.map(a => a.detalleSecundario));
+    fillSelect('acoDireccion', acos.map(a => a.areaDireccion), "");
+    fillSelect('acoRep', acos.map(a => a.detalleSecundario), "");
     fillDatalist('acoDatalist', acos.map(a => `${a.nombrePrincipal} (${a.sala})`));
 
     fillDatalist('allDatalist', EVENT_DATA.map(x => `${x.nombrePrincipal} [${x.tipo} - ${x.sala}]`));
   }
 
-  function fillSelect(selectId, itemsArray) {
+  function fillSelect(selectId, itemsArray, preserveValue = "") {
     const sel = document.getElementById(selectId);
     const firstOpt = sel.options[0];
     sel.innerHTML = "";
@@ -699,6 +697,12 @@
       opt.textContent = val;
       sel.appendChild(opt);
     });
+
+    if (preserveValue && unique.includes(preserveValue)) {
+      sel.value = preserveValue;
+    } else {
+      sel.value = "";
+    }
   }
 
   function fillDatalist(listId, itemsArray) {
@@ -712,25 +716,93 @@
     });
   }
 
-  function onEquipoFilterChange() {
-    const area = document.getElementById('eqArea').value;
-    const epica = document.getElementById('eqEpica').value;
-    const subset = EVENT_DATA.filter(d =>
-      d.tipo === "EQUIPO" &&
-      (!area || d.areaDireccion === area) &&
-      (!epica || d.detalleSecundario === epica)
+  // CASCADA BIDIRECCIONAL PARA EQUIPOS:
+  // 1) Si elige Área de Negocio -> filtra las Épicas disponibles solo para esa Área
+  function onEquipoAreaChange() {
+    const areaSel = document.getElementById('eqArea').value;
+    const epicaPrev = document.getElementById('eqEpica').value;
+    const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
+
+    const epicasFiltradas = equipos
+      .filter(e => !areaSel || e.areaDireccion === areaSel)
+      .map(e => e.detalleSecundario);
+
+    fillSelect('eqEpica', epicasFiltradas, epicaPrev);
+
+    const epicaActual = document.getElementById('eqEpica').value;
+    const subset = equipos.filter(e =>
+      (!areaSel || e.areaDireccion === areaSel) &&
+      (!epicaActual || e.detalleSecundario === epicaActual)
     );
     fillDatalist('eqDatalist', subset.map(e => `${e.nombrePrincipal} (${e.sala})`));
     applyFilters();
   }
 
-  function onAcoFilterChange() {
-    const dir = document.getElementById('acoDireccion').value;
-    const rep = document.getElementById('acoRep').value;
-    const subset = EVENT_DATA.filter(d =>
-      d.tipo === "ACO" &&
-      (!dir || d.areaDireccion === dir) &&
-      (!rep || d.detalleSecundario === rep)
+  // 2) Si elige primero Épica -> autoselecciona su Área de Negocio (si es única) o filtra las Áreas correspondientes
+  function onEquipoEpicaChange() {
+    const epicaSel = document.getElementById('eqEpica').value;
+    const areaPrev = document.getElementById('eqArea').value;
+    const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
+
+    if (epicaSel) {
+      const areasDeEsaEpica = Array.from(new Set(
+        equipos.filter(e => e.detalleSecundario === epicaSel).map(e => e.areaDireccion).filter(Boolean)
+      ));
+      const areaDestino = areasDeEsaEpica.length === 1 ? areasDeEsaEpica[0] : areaPrev;
+      fillSelect('eqArea', areasDeEsaEpica, areaDestino);
+    } else {
+      fillSelect('eqArea', equipos.map(e => e.areaDireccion), areaPrev);
+    }
+
+    const areaActual = document.getElementById('eqArea').value;
+    const subset = equipos.filter(e =>
+      (!areaActual || e.areaDireccion === areaActual) &&
+      (!epicaSel || e.detalleSecundario === epicaSel)
+    );
+    fillDatalist('eqDatalist', subset.map(e => `${e.nombrePrincipal} (${e.sala})`));
+    applyFilters();
+  }
+
+  // CASCADA BIDIRECCIONAL PARA ACOS (Dirección <-> Representante)
+  function onAcoDireccionChange() {
+    const dirSel = document.getElementById('acoDireccion').value;
+    const repPrev = document.getElementById('acoRep').value;
+    const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
+
+    const repsFiltrados = acos
+      .filter(a => !dirSel || a.areaDireccion === dirSel)
+      .map(a => a.detalleSecundario);
+
+    fillSelect('acoRep', repsFiltrados, repPrev);
+
+    const repActual = document.getElementById('acoRep').value;
+    const subset = acos.filter(a =>
+      (!dirSel || a.areaDireccion === dirSel) &&
+      (!repActual || a.detalleSecundario === repActual)
+    );
+    fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
+    applyFilters();
+  }
+
+  function onAcoRepChange() {
+    const repSel = document.getElementById('acoRep').value;
+    const dirPrev = document.getElementById('acoDireccion').value;
+    const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
+
+    if (repSel) {
+      const dirsDeEseRep = Array.from(new Set(
+        acos.filter(a => a.detalleSecundario === repSel).map(a => a.areaDireccion).filter(Boolean)
+      ));
+      const dirDestino = dirsDeEseRep.length === 1 ? dirsDeEseRep[0] : dirPrev;
+      fillSelect('acoDireccion', dirsDeEseRep, dirDestino);
+    } else {
+      fillSelect('acoDireccion', acos.map(a => a.areaDireccion), dirPrev);
+    }
+
+    const dirActual = document.getElementById('acoDireccion').value;
+    const subset = acos.filter(a =>
+      (!dirActual || a.areaDireccion === dirActual) &&
+      (!repSel || a.detalleSecundario === repSel)
     );
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
