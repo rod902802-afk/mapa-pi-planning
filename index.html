@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Mapa de Acomodo - PI Planning Q1 2027 | Coppel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coppel-blue: #0D38E0;
+      --coppel-navy: #041E42;
+      --coppel-yellow: #F7D117;
+      --bg-light: #F1F5F9;
+      --text-main: #0F172A;
+      --border-color: #CBD5E1;
+      --map-scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-light); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 50px; }
+
+    /* LOADER */
+    #loaderOverlay {
+      position: fixed; inset: 0; background: rgba(4, 30, 66, 0.96); color: white;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999; gap: 14px;
+    }
+    .spinner {
+      width: 46px; height: 46px; border: 5px solid rgba(255,255,255,0.2);
+      border-top-color: var(--coppel-yellow); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* HEADER: TÍTULO A LA IZQUIERDA + LOGOS OFICIALES A LA DERECHA */
+    header {
+      background: #FFFFFF;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--coppel-blue);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .accent-bar {
+      width: 6px;
+      height: 40px;
+      background: var(--coppel-yellow);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .event-title-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .event-title-box .main-title {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--coppel-navy);
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+    .event-title-box .sub-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .q-badge {
+      background: var(--coppel-blue);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+      margin-left: 6px;
+    }
+
+    /* CONTENEDOR DE LOGOS A LA DERECHA (SIN ESTIRAMIENTO) */
+    .header-logos-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .group-empresas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-svg {
+      display: block;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .logo-corp {
+      height: 24px;
+    }
+    .logo-pi {
+      height: 52px;
+    }
+    .logos-divider {
+      width: 2px;
+      height: 38px;
+      background-color: #E2E8F0;
+    }
+
+    /* PANEL DE FILTROS INDEPENDIENTES */
+    .filters-wrapper {
+      background: #FFFFFF;
+      padding: 14px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-bottom: 1px solid #E2E8F0;
+      z-index: 35;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .mode-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active-equipo {
+      background: var(--coppel-blue);
+      color: #FFFFFF;
+      border-color: var(--coppel-blue);
+      box-shadow: 0 2px 6px rgba(13, 56, 224, 0.28);
+    }
+    .tab-btn.active-aco {
+      background: #CA8A04;
+      color: #FFFFFF;
+      border-color: #CA8A04;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.28);
+    }
+    .tab-btn.active-all {
+      background: var(--coppel-navy);
+      color: #FFFFFF;
+      border-color: var(--coppel-navy);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; }
+    .filter-group label { font-size: 0.7rem; font-weight: 800; color: var(--coppel-navy); text-transform: uppercase; }
+    select, input {
+      padding: 10px 12px; border: 1.5px solid var(--border-color); border-radius: 8px;
+      font-size: 16px; color: var(--text-main); background-color: #fff; outline: none; width: 100%;
+    }
+    select:focus, input:focus { border-color: var(--coppel-blue); }
+
+    .btn-reset {
+      background-color: #E2E8F0; color: #1E293B; border: none; border-radius: 8px;
+      padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; min-height: 43px;
+      transition: background 0.2s;
+    }
+    .btn-reset:hover { background-color: #CBD5E1; }
+
+    /* LAYOUT PRINCIPAL */
+    .main-layout {
+      display: grid; grid-template-columns: 1fr 370px; gap: 16px;
+      padding: 16px 20px; flex: 1; max-width: 1580px; width: 100%; margin: 0 auto;
+    }
+
+    /* BARRA DE ZOOM Y AYUDA */
+    .map-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: white; padding: 9px 14px; border-radius: 12px 12px 0 0;
+      border: 1px solid #E2E8F0; border-bottom: none; gap: 8px; flex-wrap: wrap;
+    }
+    .hint-text { font-size: 0.76rem; font-weight: 700; color: #475569; }
+    .zoom-controls { display: flex; gap: 6px; }
+    .btn-zoom {
+      background: #F1F5F9; border: 1.5px solid #CBD5E1; color: #0F172A;
+      padding: 5px 12px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-zoom:active { background: #E2E8F0; }
+
+    /* CONTENEDOR MAPA 2D */
+    .map-container {
+      background: #FFFFFF;
+      border-radius: 0 0 14px 14px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E2E8F0;
+    }
+    .venue-grid-2d {
+      min-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 3px solid #64748B;
+      border-radius: 12px;
+      padding: 14px;
+      background: #F8FAFC;
+      transform: scale(var(--map-scale));
+      transform-origin: top left;
+      transition: transform 0.2s ease;
+    }
+
+    .perim-row { display: flex; gap: 4px; justify-content: space-between; }
+    .middle-section { display: grid; grid-template-columns: 76px 1fr 76px; gap: 10px; align-items: stretch; }
+    .side-col { display: flex; flex-direction: column; gap: 5px; justify-content: space-between; }
+    .center-arena { display: flex; flex-direction: column; gap: 12px; }
+    .island-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; }
+
+    .corridor-center {
+      display: flex; justify-content: space-around; align-items: center;
+      background: #E2E8F0; padding: 9px; border-radius: 8px;
+      font-weight: 700; font-size: 0.76rem; color: #334155;
+      border: 1px dashed #94A3B8;
+    }
+    .foro-box {
+      background: var(--coppel-navy); color: white; padding: 5px 14px; border-radius: 6px;
+      border-bottom: 3px solid var(--coppel-yellow);
+    }
+
+    /* BLOQUES / HERRADURAS 2D */
+    .room {
+      background: #FFFFFF;
+      border: 1.5px solid #94A3B8;
+      border-radius: 6px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      user-select: none;
+    }
+    .room:hover {
+      transform: scale(1.07);
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .room.has-data::after {
+      content: '';
+      width: 6px; height: 6px; background: #10B981; border-radius: 50%;
+      margin-top: 2px;
+    }
+    .room.dimmed { opacity: 0.18; filter: grayscale(85%); }
+    .room.highlighted {
+      outline: 3.5px solid var(--coppel-yellow);
+      box-shadow: 0 0 16px rgba(13, 56, 224, 0.55);
+      transform: scale(1.06);
+      z-index: 15;
+    }
+    .room.selected {
+      outline: 3.5px solid #DC2626;
+      transform: scale(1.09);
+      z-index: 25;
+    }
+
+    .pin-badge {
+      position: absolute; top: -7px; right: -5px;
+      background: var(--coppel-yellow); color: #000;
+      border: 1.5px solid #000; border-radius: 50%;
+      width: 17px; height: 17px; font-size: 0.6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* COLORES DE ZONA */
+    .zone-argentina { background-color: #F97316; border-color: #C2410C; color: #FFFFFF; }
+    .zone-cds       { background-color: #1E293B; border-color: #0F172A; color: #FFFFFF; }
+    .zone-ssff      { background-color: #1D4ED8; border-color: #1E3A8A; color: #FFFFFF; }
+    .zone-legal     { background-color: #7E22CE; border-color: #581C87; color: #FFFFFF; }
+    .zone-desop     { background-color: #0EA5E9; border-color: #0369A1; color: #FFFFFF; }
+    .zone-tienda    { background-color: #EC4899; border-color: #BE185D; color: #FFFFFF; }
+    .zone-digital   { background-color: #16A34A; border-color: #15803D; color: #FFFFFF; }
+    .zone-aco-yellow{ background-color: #FEF08A; border-color: #CA8A04; color: #1E293B; }
+    .zone-corresp   { background-color: #FFFBEB; border-color: #D97706; color: #1E293B; }
+
+    /* PANEL LATERAL / BOTTOM SHEET */
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .card { background: white; border-radius: 14px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #E2E8F0; }
+    .card-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--coppel-yellow); }
+    .card-header-flex h3 { color: var(--coppel-navy); font-size: 0.96rem; }
+    .btn-close-sheet { display: none; background: #E2E8F0; border: none; border-radius: 50%; width: 30px; height: 30px; font-weight: 800; font-size: 1rem; color: #334155; cursor: pointer; }
+
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.74rem; font-weight: 600; }
+    .legend-item { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
+
+    .team-card { background: #F8FAFC; border-left: 4px solid var(--coppel-blue); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 0.84rem; }
+    .team-card.is-aco { background: #FEFCE8; border-left: 4px solid #CA8A04; }
+    .badge-type { display: inline-block; font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; text-transform: uppercase; }
+    .badge-equipo { background: #DBEAFE; color: #1E40AF; }
+    .badge-aco { background: #FEF08A; color: #854D0E; }
+
+    .team-card strong { display: block; color: var(--coppel-navy); margin-bottom: 4px; font-size: 0.88rem; }
+    .team-meta { font-size: 0.76rem; color: #475569; line-height: 1.4; }
+    .empty-msg { font-size: 0.84rem; color: #64748B; text-align: center; padding: 16px 0; }
+    .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.66rem; font-weight: 800; padding: 6px 4px; border-radius: 6px; text-align: center; }
+
+    @media (max-width: 1024px) {
+      header { padding: 12px 16px; gap: 12px; }
+      .header-logos-right { gap: 12px; }
+      .group-empresas { gap: 10px; }
+      .logo-corp { height: 19px; }
+      .logo-pi { height: 42px; }
+      .logos-divider { height: 30px; }
+    }
+
+    @media (max-width: 960px) {
+      .main-layout { grid-template-columns: 1fr; padding: 12px; }
+      #detailCard.mobile-active {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+        border-radius: 20px 20px 0 0; max-height: 64vh; overflow-y: auto;
+        box-shadow: 0 -8px 30px rgba(0,0,0,0.28); border-top: 4px solid var(--coppel-blue);
+      }
+      #detailCard.mobile-active .btn-close-sheet { display: inline-flex; align-items: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loaderOverlay">
+  <div class="spinner"></div>
+  <div style="font-weight:700; font-size:0.95rem;">Cargando mapa oficial Q1 2027...</div>
+</div>
+
+<!-- ENCABEZADO: TÍTULO A LA IZQUIERDA + LOGOS OFICIALES A LA DERECHA -->
+<header>
+  <div class="header-left">
+    <div class="accent-bar"></div>
+    <div class="event-title-box">
+      <div style="display:flex; align-items:center;">
+        <span class="main-title">Mapa de Acomodo</span>
+        <span class="q-badge">Q1 2027</span>
+      </div>
+      <span class="sub-title">Herraduras, Salas y Áreas Corresponsables</span>
+    </div>
+  </div>
+
+  <div class="header-logos-right">
+    <div class="group-empresas">
+      <!-- 1. Logo Oficial Coppel -->
+      <svg class="logo-svg logo-corp" viewBox="0 0 315 68" xmlns="http://www.w3.org/2000/svg" aria-label="Coppel">
+        <circle cx="24" cy="36" r="21" fill="#F2D024"/>
+        <circle cx="62" cy="36" r="14" fill="#F2D024"/>
+        <circle cx="93" cy="36" r="14" fill="#F2D024"/>
+        <text x="118" y="52" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="50" fill="#0D38E0" letter-spacing="-1.5">Coppel</text>
+      </svg>
+
+      <!-- 2. Logo Oficial BanCoppel -->
+      <svg class="logo-svg logo-corp" viewBox="0 0 410 68" xmlns="http://www.w3.org/2000/svg" aria-label="BanCoppel">
+        <circle cx="24" cy="36" r="21" fill="#F2D024"/>
+        <circle cx="62" cy="36" r="14" fill="#F2D024"/>
+        <circle cx="93" cy="36" r="14" fill="#F2D024"/>
+        <text x="118" y="52" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="48" fill="#002B7A" letter-spacing="-1.2">BanCoppel</text>
+      </svg>
+
+      <!-- 3. Logo Oficial Afore Coppel -->
+      <svg class="logo-svg logo-corp" viewBox="0 0 455 68" xmlns="http://www.w3.org/2000/svg" aria-label="Afore Coppel">
+        <circle cx="24" cy="36" r="21" fill="#F2D024"/>
+        <circle cx="62" cy="36" r="14" fill="#F2D024"/>
+        <circle cx="93" cy="36" r="14" fill="#F2D024"/>
+        <text x="118" y="52" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="48" fill="#002B7A" letter-spacing="-1.2">Afore Coppel</text>
+      </svg>
+    </div>
+
+    <div class="logos-divider"></div>
+
+    <!-- 4. Logo Oficial PI Planning -->
+    <svg class="logo-svg logo-pi" viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" aria-label="PI Planning - Tu llave a la agilidad">
+      <g transform="translate(65, 4)">
+        <circle cx="68" cy="22" r="17" fill="#00A8F3"/>
+        <circle cx="90" cy="58" r="14" fill="#00A8F3"/>
+        <path d="M56 32 L78 65 L100 50 L80 14 Z" fill="#00A8F3"/>
+        <circle cx="48" cy="52" r="16" fill="#1849E6"/>
+        <circle cx="28" cy="84" r="14" fill="#1849E6"/>
+        <path d="M35 45 L17 77 L38 92 L60 59 Z" fill="#1849E6"/>
+        <circle cx="56" cy="92" r="17" fill="#F7D117"/>
+        <circle cx="100" cy="95" r="14" fill="#F7D117"/>
+        <path d="M56 77 L100 82 L100 108 L56 108 Z" fill="#F7D117"/>
+      </g>
+      <text x="130" y="152" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="42" fill="#041E42" letter-spacing="-0.5">PI Planning</text>
+      <text x="130" y="180" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="21" fill="#041E42">Tu llave a la agilidad</text>
+    </svg>
+  </div>
+</header>
+
+<!-- PANEL DE FILTROS INDEPENDIENTES -->
+<div class="filters-wrapper">
+  <div class="mode-tabs">
+    <span class="mode-label">Filtrar por categoría:</span>
+    <button class="tab-btn active-equipo" id="tabEquipo" onclick="switchFilterMode('EQUIPO')">👥 Equipos</button>
+    <button class="tab-btn" id="tabAco" onclick="switchFilterMode('ACO')">🏛️ ACOs (Corresponsables)</button>
+    <button class="tab-btn" id="tabAll" onclick="switchFilterMode('ALL')">🌐 Todos</button>
+  </div>
+
+  <!-- FILTROS INDEPENDIENTES PARA EQUIPOS -->
+  <div class="controls-grid" id="panelFiltrosEquipo">
+    <div class="filter-group">
+      <label for="eqArea">Área de Negocio</label>
+      <select id="eqArea" onchange="onEquipoFilterChange()">
+        <option value="">Todas las Áreas de Negocio</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="eqEpica">Nombre de la Épica</label>
+      <select id="eqEpica" onchange="onEquipoFilterChange()">
+        <option value="">Todas las Épicas</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="eqSearchInput">Buscar Equipo (Lista o Texto)</label>
+      <input type="text" id="eqSearchInput" list="eqDatalist" placeholder="Selecciona o escribe equipo..." oninput="applyFilters()" onchange="applyFilters()">
+      <datalist id="eqDatalist"></datalist>
+    </div>
+    <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Filtros</button>
+  </div>
+
+  <!-- FILTROS INDEPENDIENTES PARA ACOS -->
+  <div class="controls-grid" id="panelFiltrosAco" style="display:none;">
+    <div class="filter-group">
+      <label for="acoDireccion">Dirección</label>
+      <select id="acoDireccion" onchange="onAcoFilterChange()">
+        <option value="">Todas las Direcciones</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="acoRep">Representante</label>
+      <select id="acoRep" onchange="onAcoFilterChange()">
+        <option value="">Todos los Representantes</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="acoSearchInput">Buscar ACO (Lista o Texto)</label>
+      <input type="text" id="acoSearchInput" list="acoDatalist" placeholder="Selecciona o escribe ACO..." oninput="applyFilters()" onchange="applyFilters()">
+      <datalist id="acoDatalist"></datalist>
+    </div>
+    <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Filtros</button>
+  </div>
+
+  <!-- FILTROS GENERALES (MODO TODOS) -->
+  <div class="controls-grid" id="panelFiltrosAll" style="display:none;">
+    <div class="filter-group">
+      <label for="allSearchInput">Buscar Equipo, ACO o Herradura (Lista o Texto)</label>
+      <input type="text" id="allSearchInput" list="allDatalist" placeholder="Escribe o elige de la lista..." oninput="applyFilters()" onchange="applyFilters()">
+      <datalist id="allDatalist"></datalist>
+    </div>
+    <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Búsqueda</button>
+  </div>
+</div>
+
+<!-- MAPA 2D + DETALLE -->
+<div class="main-layout">
+  <div>
+    <div class="map-toolbar">
+      <span class="hint-text">↔ Desliza y toca cualquier herradura o sala para ver el detalle</span>
+      <div class="zoom-controls">
+        <button class="btn-zoom" onclick="zoomMap(-0.12)">➖ Alejar</button>
+        <button class="btn-zoom" onclick="zoomMap(0.12)">➕ Acercar</button>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div class="venue-grid-2d" id="venueGrid">
+        <div class="perim-row" id="topRow"></div>
+        <div class="middle-section">
+          <div class="side-col" id="leftCol"></div>
+          <div class="center-arena">
+            <div class="island-row" id="islandTop"></div>
+            <div class="corridor-center">
+              <span>ℹ️ MÓDULO DE INFO</span>
+              <span>☕ CAFÉ</span>
+              <span class="foro-box">FORO NORTE</span>
+              <span class="foro-box">FORO SUR</span>
+              <span>☕ CAFÉ</span>
+            </div>
+            <div class="island-row" id="islandBottom"></div>
+          </div>
+          <div class="side-col" id="rightCol"></div>
+        </div>
+        <div class="perim-row" id="bottomRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="card" id="detailCard">
+      <div class="card-header-flex">
+        <h3>📍 Detalle de Herradura / Sala</h3>
+        <button class="btn-close-sheet" onclick="closeMobileSheet()">✕</button>
+      </div>
+      <div id="detailContent">
+        <p class="empty-msg">Toca cualquier herradura o sala en el mapa 2D para ver los equipos o ACOs ubicados ahí.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <h3>🎨 Simbología de Áreas</h3>
+      </div>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="dot zone-argentina"></span> Argentina</div>
+        <div class="legend-item"><span class="dot zone-cds"></span> CDS</div>
+        <div class="legend-item"><span class="dot zone-desop"></span> Des Op</div>
+        <div class="legend-item"><span class="dot zone-digital"></span> Dir. Digital</div>
+        <div class="legend-item"><span class="dot zone-legal"></span> SC Legal</div>
+        <div class="legend-item"><span class="dot zone-ssff"></span> SSFF</div>
+        <div class="legend-item"><span class="dot zone-tienda"></span> Tienda</div>
+        <div class="legend-item"><span class="dot" style="background:#F7D117;"></span> Áreas Corresponsable</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // URL OFICIAL DE TU APPS SCRIPT CONFIGURADA
+  const API_URL = "https://script.google.com/macros/s/AKfycbw0Iupv90qx2y8SyWFqhfkp4dIpjtVVQfT4A0hDZ-ueVDaYeXa-_iNhPDVeJdiQ6GLeHA/exec";
+
+  let EVENT_DATA = [];
+  let activeMode = "EQUIPO";
+  let currentScale = 1;
+
+  const PINS_MAP = {
+    "A-04": "1", "A-03": "2", "A-02": "3", "A-01": "4",
+    "A-14": "5", "A-13": "6",
+    "3-04": "7", "3-07": "8", "3-08": "9", "3-16": "10",
+    "3-19": "11", "3-21": "12", "3-23": "13", "3-24": "14", "3-26": "15",
+    "M-10": "16", "M-09": "17", "M-08": "18", "M-07": "19",
+    "M-01": "20", "M-02": "21", "M-03": "22", "M-04": "23",
+    "1-27": "24", "1-10": "25", "1-07": "26", "1-05": "27", "1-04": "28"
+  };
+
+  const LAYOUT = {
+    top: ["1-04","1-05","1-06","1-07","1-08","1-09","1-10","1-11","1-12","1-13","1-14","1-15","1-16","1-17","1-18","1-19","1-20","1-21","1-22","1-23","1-24","1-25","1-26","1-27"],
+    bottom: ["3-04","3-05","3-06","3-07","3-08","3-09","3-10","3-11","3-12","3-13","3-14","3-15","3-16","3-17","3-18","3-19","3-20","3-21","3-22","3-23","3-24","3-25","3-26","3-27"],
+    left: ["A-04","A-03","A-02","A-01","ENTRADA_NORTE","2-08","A-14","A-13"],
+    right: ["M-04","M-03","M-02","M-01","ENTRADA_SUR","M-07","M-08","M-09","M-10","M-11"],
+    islandTop: [
+      { id: "A-05", cls: "zone-argentina", zone: "Argentina" }, { id: "B-04", cls: "zone-argentina", zone: "Argentina" },
+      { id: "C-10", cls: "zone-argentina", zone: "Argentina" }, { id: "D-04", cls: "zone-argentina", zone: "Argentina" },
+      { id: "D-05", cls: "zone-argentina", zone: "Argentina" }, { id: "E-04", cls: "zone-argentina", zone: "Argentina" },
+      { id: "E-05", cls: "zone-argentina", zone: "Argentina" }, { id: "F-04", cls: "zone-argentina", zone: "Argentina" },
+      { id: "G-10", cls: "zone-ssff", zone: "SSFF" }, { id: "H-04", cls: "zone-ssff", zone: "SSFF" },
+      { id: "I-05", cls: "zone-ssff", zone: "SSFF" }, { id: "J-04", cls: "zone-ssff", zone: "SSFF" },
+
+      { id: "A-06", cls: "zone-argentina", zone: "Argentina" }, { id: "B-03", cls: "zone-argentina", zone: "Argentina" },
+      { id: "C-11", cls: "zone-argentina", zone: "Argentina" }, { id: "D-03", cls: "zone-argentina", zone: "Argentina" },
+      { id: "D-06", cls: "zone-argentina", zone: "Argentina" }, { id: "E-03", cls: "zone-argentina", zone: "Argentina" },
+      { id: "E-06", cls: "zone-argentina", zone: "Argentina" }, { id: "F-03", cls: "zone-argentina", zone: "Argentina" },
+      { id: "G-11", cls: "zone-ssff", zone: "SSFF" }, { id: "H-03", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-10", cls: "zone-ssff", zone: "SSFF" }, { id: "L-04", cls: "zone-ssff", zone: "SSFF" },
+
+      { id: "A-07", cls: "zone-argentina", zone: "Argentina" }, { id: "B-02", cls: "zone-argentina", zone: "Argentina" },
+      { id: "C-12", cls: "zone-argentina", zone: "Argentina" }, { id: "D-02", cls: "zone-argentina", zone: "Argentina" },
+      { id: "D-07", cls: "zone-argentina", zone: "Argentina" }, { id: "E-02", cls: "zone-argentina", zone: "Argentina" },
+      { id: "E-07", cls: "zone-argentina", zone: "Argentina" }, { id: "F-02", cls: "", zone: "General" },
+      { id: "G-12", cls: "zone-ssff", zone: "SSFF" }, { id: "H-02", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-11", cls: "zone-ssff", zone: "SSFF" }, { id: "L-03", cls: "zone-ssff", zone: "SSFF" },
+
+      { id: "A-08", cls: "zone-argentina", zone: "Argentina" }, { id: "B-01", cls: "zone-argentina", zone: "Argentina" },
+      { id: "C-13", cls: "zone-argentina", zone: "Argentina" }, { id: "D-01", cls: "zone-argentina", zone: "Argentina" },
+      { id: "D-08", cls: "zone-argentina", zone: "Argentina" }, { id: "E-01", cls: "zone-argentina", zone: "Argentina" },
+      { id: "E-08", cls: "zone-argentina", zone: "Argentina" }, { id: "F-01", cls: "zone-cds", zone: "CDS" },
+      { id: "G-13", cls: "zone-ssff", zone: "SSFF" }, { id: "H-01", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-13", cls: "zone-ssff", zone: "SSFF" }, { id: "L-01", cls: "zone-ssff", zone: "SSFF" }
+    ],
+    islandBottom: [
+      { id: "A-09", cls: "zone-legal", zone: "SC Legal" }, { id: "B-21", cls: "zone-desop", zone: "Des Op" },
+      { id: "B-14", cls: "zone-desop", zone: "Des Op" }, { id: "C-26", cls: "zone-desop", zone: "Des Op" },
+      { id: "D-09", cls: "", zone: "General" }, { id: "E-16", cls: "", zone: "General" },
+      { id: "E-09", cls: "", zone: "General" }, { id: "F-21", cls: "zone-tienda", zone: "Tienda" },
+      { id: "F-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-21", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "K-21", cls: "zone-ssff", zone: "SSFF" }, { id: "M-15", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+      { id: "A-10", cls: "zone-legal", zone: "SC Legal" }, { id: "B-20", cls: "zone-desop", zone: "Des Op" },
+      { id: "B-15", cls: "zone-desop", zone: "Des Op" }, { id: "C-25", cls: "zone-desop", zone: "Des Op" },
+      { id: "D-10", cls: "", zone: "General" }, { id: "E-15", cls: "", zone: "General" },
+      { id: "E-10", cls: "", zone: "General" }, { id: "F-20", cls: "zone-tienda", zone: "Tienda" },
+      { id: "F-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-20", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "K-20", cls: "zone-ssff", zone: "SSFF" }, { id: "M-14", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+      { id: "A-11", cls: "zone-legal", zone: "SC Legal" }, { id: "B-19", cls: "zone-desop", zone: "Des Op" },
+      { id: "B-16", cls: "zone-desop", zone: "Des Op" }, { id: "C-24", cls: "zone-desop", zone: "Des Op" },
+      { id: "D-11", cls: "", zone: "General" }, { id: "E-14", cls: "", zone: "General" },
+      { id: "E-11", cls: "", zone: "General" }, { id: "F-19", cls: "zone-tienda", zone: "Tienda" },
+      { id: "F-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-19", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "K-19", cls: "zone-ssff", zone: "SSFF" }, { id: "M-13", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+
+      { id: "A-12", cls: "", zone: "General" }, { id: "B-18", cls: "zone-desop", zone: "Des Op" },
+      { id: "B-17", cls: "zone-desop", zone: "Des Op" }, { id: "C-23", cls: "zone-desop", zone: "Des Op" },
+      { id: "D-12", cls: "", zone: "General" }, { id: "E-13", cls: "", zone: "General" },
+      { id: "E-12", cls: "", zone: "General" }, { id: "F-18", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "F-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-18", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "K-18", cls: "zone-ssff", zone: "SSFF" }, { id: "M-12", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" }
+    ]
+  };
+
+  window.onload = function() {
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(response => {
+        if (response.error) {
+          alert(response.error);
+        } else {
+          EVENT_DATA = response.registros || [];
+        }
+        populateIndependentFilters();
+        renderMap();
+        document.getElementById('loaderOverlay').style.display = 'none';
+      })
+      .catch(err => {
+        alert("Error cargando los datos del mapa: " + err.message);
+        renderMap();
+        document.getElementById('loaderOverlay').style.display = 'none';
+      });
+  };
+
+  function zoomMap(delta) {
+    currentScale = Math.max(0.7, Math.min(1.5, currentScale + delta));
+    document.documentElement.style.setProperty('--map-scale', currentScale);
+  }
+
+  function switchFilterMode(mode) {
+    activeMode = mode;
+
+    document.getElementById('tabEquipo').className = `tab-btn ${mode === 'EQUIPO' ? 'active-equipo' : ''}`;
+    document.getElementById('tabAco').className = `tab-btn ${mode === 'ACO' ? 'active-aco' : ''}`;
+    document.getElementById('tabAll').className = `tab-btn ${mode === 'ALL' ? 'active-all' : ''}`;
+
+    document.getElementById('panelFiltrosEquipo').style.display = (mode === 'EQUIPO') ? 'grid' : 'none';
+    document.getElementById('panelFiltrosAco').style.display = (mode === 'ACO') ? 'grid' : 'none';
+    document.getElementById('panelFiltrosAll').style.display = (mode === 'ALL') ? 'grid' : 'none';
+
+    applyFilters();
+  }
+
+  function populateIndependentFilters() {
+    const equipos = EVENT_DATA.filter(d => d.tipo === "EQUIPO");
+    const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
+
+    fillSelect('eqArea', equipos.map(e => e.areaDireccion));
+    fillSelect('eqEpica', equipos.map(e => e.detalleSecundario));
+    fillDatalist('eqDatalist', equipos.map(e => `${e.nombrePrincipal} (${e.sala})`));
+
+    fillSelect('acoDireccion', acos.map(a => a.areaDireccion));
+    fillSelect('acoRep', acos.map(a => a.detalleSecundario));
+    fillDatalist('acoDatalist', acos.map(a => `${a.nombrePrincipal} (${a.sala})`));
+
+    fillDatalist('allDatalist', EVENT_DATA.map(x => `${x.nombrePrincipal} [${x.tipo} - ${x.sala}]`));
+  }
+
+  function fillSelect(selectId, itemsArray) {
+    const sel = document.getElementById(selectId);
+    const firstOpt = sel.options[0];
+    sel.innerHTML = "";
+    sel.appendChild(firstOpt);
+
+    const unique = Array.from(new Set(itemsArray.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
+    unique.forEach(val => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = val;
+      sel.appendChild(opt);
+    });
+  }
+
+  function fillDatalist(listId, itemsArray) {
+    const dl = document.getElementById(listId);
+    dl.innerHTML = "";
+    const unique = Array.from(new Set(itemsArray.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
+    unique.forEach(val => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      dl.appendChild(opt);
+    });
+  }
+
+  function onEquipoFilterChange() {
+    const area = document.getElementById('eqArea').value;
+    const epica = document.getElementById('eqEpica').value;
+    const subset = EVENT_DATA.filter(d =>
+      d.tipo === "EQUIPO" &&
+      (!area || d.areaDireccion === area) &&
+      (!epica || d.detalleSecundario === epica)
+    );
+    fillDatalist('eqDatalist', subset.map(e => `${e.nombrePrincipal} (${e.sala})`));
+    applyFilters();
+  }
+
+  function onAcoFilterChange() {
+    const dir = document.getElementById('acoDireccion').value;
+    const rep = document.getElementById('acoRep').value;
+    const subset = EVENT_DATA.filter(d =>
+      d.tipo === "ACO" &&
+      (!dir || d.areaDireccion === dir) &&
+      (!rep || d.detalleSecundario === rep)
+    );
+    fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
+    applyFilters();
+  }
+
+  function createRoomElement(id, extraClass = "", zoneName = "") {
+    const items = EVENT_DATA.filter(d => d.sala === id);
+    const pin = PINS_MAP[id];
+    const div = document.createElement('div');
+    div.className = `room ${extraClass} ${pin && !extraClass ? 'zone-corresp' : ''} ${items.length > 0 ? 'has-data' : ''}`;
+    div.dataset.sala = id;
+    div.dataset.zone = zoneName || (pin ? "Áreas Corresponsable" : "General");
+    div.textContent = id;
+
+    if (pin) {
+      const badge = document.createElement('span');
+      badge.className = 'pin-badge';
+      badge.textContent = pin;
+      div.appendChild(badge);
+    }
+
+    div.onclick = () => selectRoom(id, div.dataset.zone);
+    return div;
+  }
+
+  function renderMap() {
+    LAYOUT.top.forEach(id => document.getElementById('topRow').appendChild(createRoomElement(id)));
+    LAYOUT.bottom.forEach(id => document.getElementById('bottomRow').appendChild(createRoomElement(id)));
+
+    LAYOUT.left.forEach(id => {
+      if (id === "ENTRADA_NORTE") {
+        const tag = document.createElement('div');
+        tag.className = 'entrance-tag';
+        tag.innerHTML = '⬅️ ENTRADA<br>NORTE';
+        document.getElementById('leftCol').appendChild(tag);
+      } else {
+        document.getElementById('leftCol').appendChild(createRoomElement(id, id === "2-08" ? "zone-legal" : "", id === "2-08" ? "SC Legal" : ""));
+      }
+    });
+
+    LAYOUT.right.forEach(id => {
+      if (id === "ENTRADA_SUR") {
+        const tag = document.createElement('div');
+        tag.className = 'entrance-tag';
+        tag.innerHTML = 'ENTRADA<br>SUR ➡️';
+        document.getElementById('rightCol').appendChild(tag);
+      } else {
+        document.getElementById('rightCol').appendChild(createRoomElement(id));
+      }
+    });
+
+    LAYOUT.islandTop.forEach(r => document.getElementById('islandTop').appendChild(createRoomElement(r.id, r.cls, r.zone)));
+    LAYOUT.islandBottom.forEach(r => document.getElementById('islandBottom').appendChild(createRoomElement(r.id, r.cls, r.zone)));
+  }
+
+  function openMobileSheet() { document.getElementById('detailCard').classList.add('mobile-active'); }
+  function closeMobileSheet() {
+    document.getElementById('detailCard').classList.remove('mobile-active');
+    document.querySelectorAll('.room').forEach(el => el.classList.remove('selected'));
+  }
+
+  function renderCardHTML(t, showSala = false) {
+    const isAco = t.tipo === "ACO";
+    const badge = isAco
+      ? `<span class="badge-type badge-aco">ACO • Área Corresponsable</span>`
+      : `<span class="badge-type badge-equipo">Equipo PI Planning</span>`;
+
+    const labelArea = isAco ? "Dirección" : "Área de Negocio";
+    const labelSec = isAco ? "Representante" : "Épica";
+    const prefixSala = showSala ? `[${t.sala}] ` : "";
+
+    return `
+      <div class="team-card ${isAco ? 'is-aco' : ''}" style="${showSala ? 'cursor:pointer;' : ''}" ${showSala ? `onclick="selectRoom('${t.sala}', '')"` : ''}>
+        ${badge}
+        <strong>${prefixSala}${t.nombrePrincipal}</strong>
+        <div class="team-meta">🏢 <b>${labelArea}:</b> ${t.areaDireccion}</div>
+        <div class="team-meta">🎯 <b>${labelSec}:</b> ${t.detalleSecundario}</div>
+      </div>`;
+  }
+
+  function selectRoom(salaId, zoneName) {
+    const roomEl = document.querySelector(`.room[data-sala="${salaId}"]`);
+    document.querySelectorAll('.room').forEach(el => el.classList.toggle('selected', el.dataset.sala === salaId));
+
+    if (roomEl && window.innerWidth <= 960) {
+      roomEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    const items = EVENT_DATA.filter(d => d.sala === salaId);
+    const container = document.getElementById('detailContent');
+    const pin = PINS_MAP[salaId] ? ` (Punto #${PINS_MAP[salaId]})` : "";
+
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div class="team-card">
+          <strong>Herradura / Sala: ${salaId}${pin}</strong>
+          <div class="team-meta">Zona en plano: <b>${zoneName || 'General'}</b></div>
+          <div class="team-meta" style="margin-top:6px;">Sin equipos activos registrados en esta ubicación.</div>
+        </div>`;
+      openMobileSheet();
+      return;
+    }
+
+    let html = `<div style="margin-bottom:10px; font-weight:800; color:#041E42;">Herradura ${salaId}${pin} — ${items.length} registro(s)</div>`;
+    items.forEach(t => { html += renderCardHTML(t, false); });
+    container.innerHTML = html;
+    openMobileSheet();
+  }
+
+  function applyFilters() {
+    let matched = [];
+    let isFiltering = false;
+
+    if (activeMode === "EQUIPO") {
+      const areaVal = document.getElementById('eqArea').value.toLowerCase();
+      const epicaVal = document.getElementById('eqEpica').value.toLowerCase();
+      const rawSearch = document.getElementById('eqSearchInput').value.toLowerCase().trim();
+      const cleanSearch = rawSearch.replace(/\s*\([^)]*\)\s*$/, '').trim();
+
+      isFiltering = Boolean(areaVal || epicaVal || cleanSearch);
+      if (isFiltering) {
+        matched = EVENT_DATA.filter(item =>
+          item.tipo === "EQUIPO" &&
+          (!areaVal || item.areaDireccion.toLowerCase() === areaVal) &&
+          (!epicaVal || item.detalleSecundario.toLowerCase() === epicaVal) &&
+          (!cleanSearch ||
+            item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
+            item.sala.toLowerCase().includes(cleanSearch) ||
+            item.areaDireccion.toLowerCase().includes(cleanSearch) ||
+            item.detalleSecundario.toLowerCase().includes(cleanSearch))
+        );
+      }
+    } else if (activeMode === "ACO") {
+      const dirVal = document.getElementById('acoDireccion').value.toLowerCase();
+      const repVal = document.getElementById('acoRep').value.toLowerCase();
+      const rawSearch = document.getElementById('acoSearchInput').value.toLowerCase().trim();
+      const cleanSearch = rawSearch.replace(/\s*\([^)]*\)\s*$/, '').trim();
+
+      isFiltering = Boolean(dirVal || repVal || cleanSearch);
+      if (isFiltering) {
+        matched = EVENT_DATA.filter(item =>
+          item.tipo === "ACO" &&
+          (!dirVal || item.areaDireccion.toLowerCase() === dirVal) &&
+          (!repVal || item.detalleSecundario.toLowerCase() === repVal) &&
+          (!cleanSearch ||
+            item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
+            item.sala.toLowerCase().includes(cleanSearch) ||
+            item.areaDireccion.toLowerCase().includes(cleanSearch) ||
+            item.detalleSecundario.toLowerCase().includes(cleanSearch))
+        );
+      }
+    } else {
+      const rawSearch = document.getElementById('allSearchInput').value.toLowerCase().trim();
+      const cleanSearch = rawSearch.replace(/\s*\[[^\]]*\]\s*$/, '').trim();
+      isFiltering = Boolean(cleanSearch);
+      if (isFiltering) {
+        matched = EVENT_DATA.filter(item =>
+          item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
+          item.sala.toLowerCase().includes(cleanSearch) ||
+          item.areaDireccion.toLowerCase().includes(cleanSearch) ||
+          item.detalleSecundario.toLowerCase().includes(cleanSearch)
+        );
+      }
+    }
+
+    const matchedSalas = new Set(matched.map(r => r.sala));
+    let firstHighlighted = null;
+
+    document.querySelectorAll('.room').forEach(el => {
+      const sala = el.dataset.sala;
+      if (!isFiltering) {
+        el.classList.remove('dimmed', 'highlighted');
+        return;
+      }
+      if (matchedSalas.has(sala)) {
+        el.classList.add('highlighted');
+        el.classList.remove('dimmed');
+        if (!firstHighlighted) firstHighlighted = el;
+      } else {
+        el.classList.add('dimmed');
+        el.classList.remove('highlighted');
+      }
+    });
+
+    if (firstHighlighted) {
+      firstHighlighted.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    const container = document.getElementById('detailContent');
+    if (!isFiltering) {
+      closeMobileSheet();
+      container.innerHTML = `<p class="empty-msg">Toca cualquier herradura o sala en el mapa 2D para ver los equipos o ACOs ubicados ahí.</p>`;
+      return;
+    }
+
+    if (matched.length > 0) {
+      let html = `<div style="margin-bottom:10px; font-weight:800; color:#041E42;">Resultados encontrados: ${matched.length}</div>`;
+      matched.slice(0, 45).forEach(t => { html += renderCardHTML(t, true); });
+      container.innerHTML = html;
+      if (window.innerWidth <= 960 && matched.length <= 15) openMobileSheet();
+    } else {
+      container.innerHTML = `<p class="empty-msg">No se encontraron coincidencias activas con ese filtro.</p>`;
+    }
+  }
+
+  function resetCurrentFilters() {
+    document.getElementById('eqArea').value = "";
+    document.getElementById('eqEpica').value = "";
+    document.getElementById('eqSearchInput').value = "";
+    document.getElementById('acoDireccion').value = "";
+    document.getElementById('acoRep').value = "";
+    document.getElementById('acoSearchInput').value = "";
+    document.getElementById('allSearchInput').value = "";
+    populateIndependentFilters();
+    closeMobileSheet();
+    applyFilters();
+  }
+</script>
+</body>
+</html>
