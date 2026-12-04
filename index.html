@@ -45,133 +45,36 @@
       flex-wrap: wrap;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .accent-bar {
-      width: 6px;
-      height: 40px;
-      background: var(--coppel-yellow);
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    .event-title-box {
-      display: flex;
-      flex-direction: column;
-    }
-    .event-title-box .main-title {
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--coppel-navy);
-      letter-spacing: -0.3px;
-      line-height: 1.15;
-    }
-    .event-title-box .sub-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #64748B;
-      margin-top: 2px;
-    }
-    .q-badge {
-      background: var(--coppel-blue);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 20px;
-      letter-spacing: 0.4px;
-      margin-left: 6px;
-    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .accent-bar { width: 6px; height: 40px; background: var(--coppel-yellow); border-radius: 4px; flex-shrink: 0; }
+    .event-title-box { display: flex; flex-direction: column; }
+    .event-title-box .main-title { font-weight: 800; font-size: 1.25rem; color: var(--coppel-navy); letter-spacing: -0.3px; line-height: 1.15; }
+    .event-title-box .sub-title { font-size: 0.78rem; font-weight: 600; color: #64748B; margin-top: 2px; }
+    .q-badge { background: var(--coppel-blue); color: #FFFFFF; font-weight: 800; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.4px; margin-left: 6px; }
 
-    /* CONTENEDOR DE LOGOS A LA DERECHA */
-    .header-logos-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .group-empresas {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .logo-svg {
-      display: block;
-      width: auto;
-      flex-shrink: 0;
-    }
-    .logo-corp {
-      height: 24px;
-    }
-    .logo-pi {
-      height: 52px;
-    }
-    .logos-divider {
-      width: 2px;
-      height: 38px;
-      background-color: #E2E8F0;
-    }
+    .header-logos-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .group-empresas { display: flex; align-items: center; gap: 16px; }
+    .logo-svg { display: block; width: auto; flex-shrink: 0; }
+    .logo-corp { height: 24px; }
+    .logo-pi { height: 52px; }
+    .logos-divider { width: 2px; height: 38px; background-color: #E2E8F0; }
 
-    /* PANEL DE FILTROS EN CASCADA */
+    /* PANEL DE FILTROS EN CASCADA BIDIRECCIONAL */
     .filters-wrapper {
-      background: #FFFFFF;
-      padding: 14px 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      border-bottom: 1px solid #E2E8F0;
-      z-index: 35;
+      background: #FFFFFF; padding: 14px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-bottom: 1px solid #E2E8F0; z-index: 35;
     }
-
-    .mode-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .mode-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #475569;
-      text-transform: uppercase;
-      margin-right: 4px;
-    }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+    .mode-label { font-size: 0.72rem; font-weight: 800; color: #475569; text-transform: uppercase; margin-right: 4px; }
     .tab-btn {
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
+      padding: 8px 16px; border-radius: 8px; border: 1.5px solid #CBD5E1;
+      background: #F8FAFC; color: #334155; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
     }
-    .tab-btn.active-equipo {
-      background: var(--coppel-blue);
-      color: #FFFFFF;
-      border-color: var(--coppel-blue);
-      box-shadow: 0 2px 6px rgba(13, 56, 224, 0.28);
-    }
-    .tab-btn.active-aco {
-      background: #CA8A04;
-      color: #FFFFFF;
-      border-color: #CA8A04;
-      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.28);
-    }
-    .tab-btn.active-all {
-      background: var(--coppel-navy);
-      color: #FFFFFF;
-      border-color: var(--coppel-navy);
-    }
+    .tab-btn.active-equipo { background: var(--coppel-blue); color: #FFFFFF; border-color: var(--coppel-blue); box-shadow: 0 2px 6px rgba(13, 56, 224, 0.28); }
+    .tab-btn.active-aco { background: #CA8A04; color: #FFFFFF; border-color: #CA8A04; box-shadow: 0 2px 6px rgba(202, 138, 4, 0.28); }
+    .tab-btn.active-all { background: var(--coppel-navy); color: #FFFFFF; border-color: var(--coppel-navy); }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; }
     .filter-group { display: flex; flex-direction: column; gap: 4px; }
     .filter-group label { font-size: 0.7rem; font-weight: 800; color: var(--coppel-navy); text-transform: uppercase; }
     select, input {
@@ -182,18 +85,16 @@
 
     .btn-reset {
       background-color: #E2E8F0; color: #1E293B; border: none; border-radius: 8px;
-      padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; min-height: 43px;
-      transition: background 0.2s;
+      padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; min-height: 43px; transition: background 0.2s;
     }
     .btn-reset:hover { background-color: #CBD5E1; }
 
     /* LAYOUT PRINCIPAL */
     .main-layout {
-      display: grid; grid-template-columns: 1fr 370px; gap: 16px;
-      padding: 16px 20px; flex: 1; max-width: 1580px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 360px; gap: 16px;
+      padding: 16px 20px; flex: 1; max-width: 1660px; width: 100%; margin: 0 auto;
     }
 
-    /* BARRA DE ZOOM Y AYUDA */
     .map-toolbar {
       display: flex; justify-content: space-between; align-items: center;
       background: white; padding: 9px 14px; border-radius: 12px 12px 0 0;
@@ -207,94 +108,62 @@
     }
     .btn-zoom:active { background: #E2E8F0; }
 
-    /* CONTENEDOR MAPA 2D */
+    /* CONTENEDOR MAPA 2D CON LAS 18 COLUMNAS COMPLETAS */
     .map-container {
-      background: #FFFFFF;
-      border-radius: 0 0 14px 14px;
-      padding: 16px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid #E2E8F0;
+      background: #FFFFFF; border-radius: 0 0 14px 14px; padding: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0;
     }
     .venue-grid-2d {
-      min-width: 980px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border: 3px solid #64748B;
-      border-radius: 12px;
-      padding: 14px;
-      background: #F8FAFC;
-      transform: scale(var(--map-scale));
-      transform-origin: top left;
-      transition: transform 0.2s ease;
+      min-width: 1180px;
+      display: flex; flex-direction: column; gap: 10px;
+      border: 3px solid #64748B; border-radius: 12px; padding: 12px; background: #F8FAFC;
+      transform: scale(var(--map-scale)); transform-origin: top left; transition: transform 0.2s ease;
     }
 
-    .perim-row { display: flex; gap: 4px; justify-content: space-between; }
-    .middle-section { display: grid; grid-template-columns: 76px 1fr 76px; gap: 10px; align-items: stretch; }
+    .perim-row { display: flex; gap: 3px; justify-content: space-between; }
+    .middle-section { display: grid; grid-template-columns: 70px 1fr 70px; gap: 8px; align-items: stretch; }
     .side-col { display: flex; flex-direction: column; gap: 5px; justify-content: space-between; }
-    .center-arena { display: flex; flex-direction: column; gap: 12px; }
-    .island-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; }
+    .center-arena { display: flex; flex-direction: column; gap: 10px; }
+
+    /* 18 COLUMNAS EXACTAS COMO EN EL PLANO OFICIAL */
+    .island-row {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(46px, 1fr));
+      gap: 4px;
+    }
 
     .corridor-center {
       display: flex; justify-content: space-around; align-items: center;
-      background: #E2E8F0; padding: 9px; border-radius: 8px;
-      font-weight: 700; font-size: 0.76rem; color: #334155;
-      border: 1px dashed #94A3B8;
+      background: #E2E8F0; padding: 8px; border-radius: 8px;
+      font-weight: 700; font-size: 0.75rem; color: #334155; border: 1px dashed #94A3B8;
     }
     .foro-box {
       background: var(--coppel-navy); color: white; padding: 5px 14px; border-radius: 6px;
       border-bottom: 3px solid var(--coppel-yellow);
     }
 
-    /* BLOQUES / HERRADURAS 2D */
     .room {
-      background: #FFFFFF;
-      border: 1.5px solid #94A3B8;
-      border-radius: 6px;
-      padding: 6px 2px;
-      text-align: center;
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      user-select: none;
+      background: #FFFFFF; border: 1.5px solid #94A3B8; border-radius: 5px;
+      padding: 5px 1px; text-align: center; font-size: 0.65rem; font-weight: 800;
+      cursor: pointer; position: relative; transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 36px; user-select: none;
     }
-    .room:hover {
-      transform: scale(1.07);
-      z-index: 20;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    }
+    .room:hover { transform: scale(1.09); z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
     .room.has-data::after {
-      content: '';
-      width: 6px; height: 6px; background: #10B981; border-radius: 50%;
-      margin-top: 2px;
+      content: ''; width: 5px; height: 5px; background: #10B981; border-radius: 50%; margin-top: 2px;
     }
     .room.dimmed { opacity: 0.18; filter: grayscale(85%); }
     .room.highlighted {
-      outline: 3.5px solid var(--coppel-yellow);
-      box-shadow: 0 0 16px rgba(13, 56, 224, 0.55);
-      transform: scale(1.06);
-      z-index: 15;
+      outline: 3.5px solid var(--coppel-yellow); box-shadow: 0 0 16px rgba(13, 56, 224, 0.55);
+      transform: scale(1.07); z-index: 15;
     }
-    .room.selected {
-      outline: 3.5px solid #DC2626;
-      transform: scale(1.09);
-      z-index: 25;
-    }
+    .room.selected { outline: 3.5px solid #DC2626; transform: scale(1.1); z-index: 25; }
 
     .pin-badge {
-      position: absolute; top: -7px; right: -5px;
-      background: var(--coppel-yellow); color: #000;
-      border: 1.5px solid #000; border-radius: 50%;
-      width: 17px; height: 17px; font-size: 0.6rem; font-weight: 800;
+      position: absolute; top: -6px; right: -4px;
+      background: var(--coppel-yellow); color: #000; border: 1.5px solid #000; border-radius: 50%;
+      width: 16px; height: 16px; font-size: 0.58rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -329,7 +198,7 @@
     .team-card strong { display: block; color: var(--coppel-navy); margin-bottom: 4px; font-size: 0.88rem; }
     .team-meta { font-size: 0.76rem; color: #475569; line-height: 1.4; }
     .empty-msg { font-size: 0.84rem; color: #64748B; text-align: center; padding: 16px 0; }
-    .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.66rem; font-weight: 800; padding: 6px 4px; border-radius: 6px; text-align: center; }
+    .entrance-tag { background: var(--coppel-blue); color: #FFFFFF; font-size: 0.64rem; font-weight: 800; padding: 6px 3px; border-radius: 6px; text-align: center; }
 
     @media (max-width: 1024px) {
       header { padding: 12px 16px; gap: 12px; }
@@ -358,7 +227,7 @@
   <div style="font-weight:700; font-size:0.95rem;">Cargando mapa oficial Q1 2027...</div>
 </div>
 
-<!-- ENCABEZADO: TÍTULO A LA IZQUIERDA + LOGOS OFICIALES A LA DERECHA -->
+<!-- ENCABEZADO -->
 <header>
   <div class="header-left">
     <div class="accent-bar"></div>
@@ -373,7 +242,6 @@
 
   <div class="header-logos-right">
     <div class="group-empresas">
-      <!-- 1. Logo Oficial Coppel -->
       <svg class="logo-svg logo-corp" viewBox="0 0 315 68" xmlns="http://www.w3.org/2000/svg" aria-label="Coppel">
         <circle cx="24" cy="36" r="21" fill="#F2D024"/>
         <circle cx="62" cy="36" r="14" fill="#F2D024"/>
@@ -381,7 +249,6 @@
         <text x="118" y="52" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="50" fill="#0D38E0" letter-spacing="-1.5">Coppel</text>
       </svg>
 
-      <!-- 2. Logo Oficial BanCoppel -->
       <svg class="logo-svg logo-corp" viewBox="0 0 410 68" xmlns="http://www.w3.org/2000/svg" aria-label="BanCoppel">
         <circle cx="24" cy="36" r="21" fill="#F2D024"/>
         <circle cx="62" cy="36" r="14" fill="#F2D024"/>
@@ -389,7 +256,6 @@
         <text x="118" y="52" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="48" fill="#002B7A" letter-spacing="-1.2">BanCoppel</text>
       </svg>
 
-      <!-- 3. Logo Oficial Afore Coppel -->
       <svg class="logo-svg logo-corp" viewBox="0 0 455 68" xmlns="http://www.w3.org/2000/svg" aria-label="Afore Coppel">
         <circle cx="24" cy="36" r="21" fill="#F2D024"/>
         <circle cx="62" cy="36" r="14" fill="#F2D024"/>
@@ -400,7 +266,6 @@
 
     <div class="logos-divider"></div>
 
-    <!-- 4. Logo Oficial PI Planning -->
     <svg class="logo-svg logo-pi" viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg" aria-label="PI Planning - Tu llave a la agilidad">
       <g transform="translate(65, 4)">
         <circle cx="68" cy="22" r="17" fill="#00A8F3"/>
@@ -428,7 +293,6 @@
     <button class="tab-btn" id="tabAll" onclick="switchFilterMode('ALL')">🌐 Todos</button>
   </div>
 
-  <!-- FILTROS ENLAZADOS PARA EQUIPOS -->
   <div class="controls-grid" id="panelFiltrosEquipo">
     <div class="filter-group">
       <label for="eqArea">Área de Negocio</label>
@@ -450,7 +314,6 @@
     <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Filtros</button>
   </div>
 
-  <!-- FILTROS ENLAZADOS PARA ACOS -->
   <div class="controls-grid" id="panelFiltrosAco" style="display:none;">
     <div class="filter-group">
       <label for="acoDireccion">Dirección</label>
@@ -472,7 +335,6 @@
     <button class="btn-reset" onclick="resetCurrentFilters()">Limpiar Filtros</button>
   </div>
 
-  <!-- FILTROS GENERALES (MODO TODOS) -->
   <div class="controls-grid" id="panelFiltrosAll" style="display:none;">
     <div class="filter-group">
       <label for="allSearchInput">Buscar Equipo, ACO o Herradura (Lista o Texto)</label>
@@ -563,68 +425,105 @@
     "1-27": "24", "1-10": "25", "1-07": "26", "1-05": "27", "1-04": "28"
   };
 
+  // LAYOUT COMPLETO CON LAS 18 COLUMNAS DE HERRADURAS DEL PLANO OFICIAL
   const LAYOUT = {
-    top: ["1-04","1-05","1-06","1-07","1-08","1-09","1-10","1-11","1-12","1-13","1-14","1-15","1-16","1-17","1-18","1-19","1-20","1-21","1-22","1-23","1-24","1-25","1-26","1-27"],
-    bottom: ["3-04","3-05","3-06","3-07","3-08","3-09","3-10","3-11","3-12","3-13","3-14","3-15","3-16","3-17","3-18","3-19","3-20","3-21","3-22","3-23","3-24","3-25","3-26","3-27"],
+    top: ["1-01","1-02","1-03","1-04","1-05","1-06","1-07","1-08","1-09","1-10","1-11","1-12","1-13","1-14","1-15","1-16","1-17","1-18","1-19","1-20","1-21","1-22","1-23","1-24","1-25","1-26","1-27","1-28","1-29"],
+    bottom: ["3-01","3-02","3-03","3-04","3-05","3-06","3-07","3-08","3-09","3-10","3-11","3-12","3-13","3-14","3-15","3-16","3-17","3-18","3-19","3-20","3-21","3-22","3-23","3-24","3-25","3-26","3-27"],
     left: ["A-04","A-03","A-02","A-01","ENTRADA_NORTE","2-08","A-14","A-13"],
-    right: ["M-04","M-03","M-02","M-01","ENTRADA_SUR","M-07","M-08","M-09","M-10","M-11"],
+    right: ["M-06","M-05","M-04","M-03","M-02","M-01","ENTRADA_SUR","M-07","M-08","M-09","M-10","M-11"],
+
+    // ISLA SUPERIOR: 4 FILAS x 18 COLUMNAS (72 HERRADURAS)
     islandTop: [
+      // Fila 1
       { id: "A-05", cls: "zone-argentina", zone: "Argentina" }, { id: "B-04", cls: "zone-argentina", zone: "Argentina" },
       { id: "C-10", cls: "zone-argentina", zone: "Argentina" }, { id: "D-04", cls: "zone-argentina", zone: "Argentina" },
       { id: "D-05", cls: "zone-argentina", zone: "Argentina" }, { id: "E-04", cls: "zone-argentina", zone: "Argentina" },
       { id: "E-05", cls: "zone-argentina", zone: "Argentina" }, { id: "F-04", cls: "zone-argentina", zone: "Argentina" },
       { id: "G-10", cls: "zone-ssff", zone: "SSFF" }, { id: "H-04", cls: "zone-ssff", zone: "SSFF" },
+      { id: "H-05", cls: "zone-ssff", zone: "SSFF" }, { id: "I-04", cls: "zone-ssff", zone: "SSFF" },
       { id: "I-05", cls: "zone-ssff", zone: "SSFF" }, { id: "J-04", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-10", cls: "zone-ssff", zone: "SSFF" }, { id: "L-04", cls: "zone-ssff", zone: "SSFF" },
+      { id: "L-05", cls: "zone-ssff", zone: "SSFF" }, { id: "M-16", cls: "zone-ssff", zone: "SSFF" },
 
+      // Fila 2
       { id: "A-06", cls: "zone-argentina", zone: "Argentina" }, { id: "B-03", cls: "zone-argentina", zone: "Argentina" },
       { id: "C-11", cls: "zone-argentina", zone: "Argentina" }, { id: "D-03", cls: "zone-argentina", zone: "Argentina" },
       { id: "D-06", cls: "zone-argentina", zone: "Argentina" }, { id: "E-03", cls: "zone-argentina", zone: "Argentina" },
       { id: "E-06", cls: "zone-argentina", zone: "Argentina" }, { id: "F-03", cls: "zone-argentina", zone: "Argentina" },
       { id: "G-11", cls: "zone-ssff", zone: "SSFF" }, { id: "H-03", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-10", cls: "zone-ssff", zone: "SSFF" }, { id: "L-04", cls: "zone-ssff", zone: "SSFF" },
+      { id: "H-06", cls: "zone-ssff", zone: "SSFF" }, { id: "I-03", cls: "zone-ssff", zone: "SSFF" },
+      { id: "I-06", cls: "zone-ssff", zone: "SSFF" }, { id: "J-03", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-11", cls: "zone-ssff", zone: "SSFF" }, { id: "L-03", cls: "zone-ssff", zone: "SSFF" },
+      { id: "L-06", cls: "zone-ssff", zone: "SSFF" }, { id: "M-17", cls: "zone-ssff", zone: "SSFF" },
 
+      // Fila 3
       { id: "A-07", cls: "zone-argentina", zone: "Argentina" }, { id: "B-02", cls: "zone-argentina", zone: "Argentina" },
       { id: "C-12", cls: "zone-argentina", zone: "Argentina" }, { id: "D-02", cls: "zone-argentina", zone: "Argentina" },
       { id: "D-07", cls: "zone-argentina", zone: "Argentina" }, { id: "E-02", cls: "zone-argentina", zone: "Argentina" },
       { id: "E-07", cls: "zone-argentina", zone: "Argentina" }, { id: "F-02", cls: "", zone: "General" },
       { id: "G-12", cls: "zone-ssff", zone: "SSFF" }, { id: "H-02", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-11", cls: "zone-ssff", zone: "SSFF" }, { id: "L-03", cls: "zone-ssff", zone: "SSFF" },
+      { id: "H-07", cls: "zone-ssff", zone: "SSFF" }, { id: "I-02", cls: "zone-ssff", zone: "SSFF" },
+      { id: "I-07", cls: "zone-ssff", zone: "SSFF" }, { id: "J-02", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-12", cls: "zone-ssff", zone: "SSFF" }, { id: "L-02", cls: "zone-ssff", zone: "SSFF" },
+      { id: "L-07", cls: "zone-ssff", zone: "SSFF" }, { id: "M-18", cls: "zone-ssff", zone: "SSFF" },
 
+      // Fila 4
       { id: "A-08", cls: "zone-argentina", zone: "Argentina" }, { id: "B-01", cls: "zone-argentina", zone: "Argentina" },
       { id: "C-13", cls: "zone-argentina", zone: "Argentina" }, { id: "D-01", cls: "zone-argentina", zone: "Argentina" },
       { id: "D-08", cls: "zone-argentina", zone: "Argentina" }, { id: "E-01", cls: "zone-argentina", zone: "Argentina" },
       { id: "E-08", cls: "zone-argentina", zone: "Argentina" }, { id: "F-01", cls: "zone-cds", zone: "CDS" },
       { id: "G-13", cls: "zone-ssff", zone: "SSFF" }, { id: "H-01", cls: "zone-ssff", zone: "SSFF" },
-      { id: "K-13", cls: "zone-ssff", zone: "SSFF" }, { id: "L-01", cls: "zone-ssff", zone: "SSFF" }
+      { id: "H-08", cls: "zone-ssff", zone: "SSFF" }, { id: "I-01", cls: "zone-ssff", zone: "SSFF" },
+      { id: "I-08", cls: "zone-ssff", zone: "SSFF" }, { id: "J-01", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-13", cls: "zone-ssff", zone: "SSFF" }, { id: "L-01", cls: "zone-ssff", zone: "SSFF" },
+      { id: "L-08", cls: "zone-ssff", zone: "SSFF" }, { id: "M-19", cls: "zone-ssff", zone: "SSFF" }
     ],
+
+    // ISLA INFERIOR: 4 FILAS x 18 COLUMNAS (72 HERRADURAS - INCLUYE H-20 Y K-16)
     islandBottom: [
+      // Fila 1
       { id: "A-09", cls: "zone-legal", zone: "SC Legal" }, { id: "B-21", cls: "zone-desop", zone: "Des Op" },
       { id: "B-14", cls: "zone-desop", zone: "Des Op" }, { id: "C-26", cls: "zone-desop", zone: "Des Op" },
       { id: "D-09", cls: "", zone: "General" }, { id: "E-16", cls: "", zone: "General" },
       { id: "E-09", cls: "", zone: "General" }, { id: "F-21", cls: "zone-tienda", zone: "Tienda" },
       { id: "F-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-21", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "K-21", cls: "zone-ssff", zone: "SSFF" }, { id: "M-15", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+      { id: "G-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-21", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "I-09", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-21", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "J-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-21", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-14", cls: "zone-ssff", zone: "SSFF" }, { id: "M-15", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
 
+      // Fila 2 (H-20 y K-15)
       { id: "A-10", cls: "zone-legal", zone: "SC Legal" }, { id: "B-20", cls: "zone-desop", zone: "Des Op" },
       { id: "B-15", cls: "zone-desop", zone: "Des Op" }, { id: "C-25", cls: "zone-desop", zone: "Des Op" },
       { id: "D-10", cls: "", zone: "General" }, { id: "E-15", cls: "", zone: "General" },
       { id: "E-10", cls: "", zone: "General" }, { id: "F-20", cls: "zone-tienda", zone: "Tienda" },
       { id: "F-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-20", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "K-20", cls: "zone-ssff", zone: "SSFF" }, { id: "M-14", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+      { id: "G-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-20", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "I-10", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-20", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "J-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-20", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-15", cls: "zone-ssff", zone: "SSFF" }, { id: "M-14", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
 
+      // Fila 3 (H-19 y K-16)
       { id: "A-11", cls: "zone-legal", zone: "SC Legal" }, { id: "B-19", cls: "zone-desop", zone: "Des Op" },
       { id: "B-16", cls: "zone-desop", zone: "Des Op" }, { id: "C-24", cls: "zone-desop", zone: "Des Op" },
       { id: "D-11", cls: "", zone: "General" }, { id: "E-14", cls: "", zone: "General" },
       { id: "E-11", cls: "", zone: "General" }, { id: "F-19", cls: "zone-tienda", zone: "Tienda" },
       { id: "F-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-19", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "K-19", cls: "zone-ssff", zone: "SSFF" }, { id: "M-13", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
+      { id: "G-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-19", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "I-11", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-19", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "J-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-19", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-16", cls: "zone-ssff", zone: "SSFF" }, { id: "M-13", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" },
 
+      // Fila 4 (H-18 y K-17)
       { id: "A-12", cls: "", zone: "General" }, { id: "B-18", cls: "zone-desop", zone: "Des Op" },
       { id: "B-17", cls: "zone-desop", zone: "Des Op" }, { id: "C-23", cls: "zone-desop", zone: "Des Op" },
       { id: "D-12", cls: "", zone: "General" }, { id: "E-13", cls: "", zone: "General" },
       { id: "E-12", cls: "", zone: "General" }, { id: "F-18", cls: "zone-digital", zone: "Dir. Digital" },
       { id: "F-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-18", cls: "zone-digital", zone: "Dir. Digital" },
-      { id: "K-18", cls: "zone-ssff", zone: "SSFF" }, { id: "M-12", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" }
+      { id: "G-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-18", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "I-12", cls: "zone-digital", zone: "Dir. Digital" }, { id: "J-18", cls: "zone-digital", zone: "Dir. Digital" },
+      { id: "J-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "K-18", cls: "zone-ssff", zone: "SSFF" },
+      { id: "K-17", cls: "zone-ssff", zone: "SSFF" }, { id: "M-12", cls: "zone-aco-yellow", zone: "Áreas Corresponsable" }
     ]
   };
 
@@ -651,7 +550,7 @@
   };
 
   function zoomMap(delta) {
-    currentScale = Math.max(0.7, Math.min(1.5, currentScale + delta));
+    currentScale = Math.max(0.65, Math.min(1.5, currentScale + delta));
     document.documentElement.style.setProperty('--map-scale', currentScale);
   }
 
@@ -716,8 +615,6 @@
     });
   }
 
-  // CASCADA BIDIRECCIONAL PARA EQUIPOS:
-  // 1) Si elige Área de Negocio -> filtra las Épicas disponibles solo para esa Área
   function onEquipoAreaChange() {
     const areaSel = document.getElementById('eqArea').value;
     const epicaPrev = document.getElementById('eqEpica').value;
@@ -738,7 +635,6 @@
     applyFilters();
   }
 
-  // 2) Si elige primero Épica -> autoselecciona su Área de Negocio (si es única) o filtra las Áreas correspondientes
   function onEquipoEpicaChange() {
     const epicaSel = document.getElementById('eqEpica').value;
     const areaPrev = document.getElementById('eqArea').value;
@@ -763,7 +659,6 @@
     applyFilters();
   }
 
-  // CASCADA BIDIRECCIONAL PARA ACOS (Dirección <-> Representante)
   function onAcoDireccionChange() {
     const dirSel = document.getElementById('acoDireccion').value;
     const repPrev = document.getElementById('acoRep').value;
