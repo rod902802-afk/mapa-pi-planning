@@ -629,24 +629,27 @@
     ]
   };
 
+  // CARGA VIA JSONP (SIN BLOQUEOS CORS)
+  window.cargarDatosMapa = function(response) {
+    if (response && response.error) {
+      alert(response.error);
+    } else {
+      EVENT_DATA = (response && response.registros) || [];
+    }
+    populateIndependentFilters();
+    renderMap();
+    document.getElementById('loaderOverlay').style.display = 'none';
+  };
+
   window.onload = function() {
-    fetch(API_URL)
-      .then(res => res.json())
-      .then(response => {
-        if (response.error) {
-          alert(response.error);
-        } else {
-          EVENT_DATA = response.registros || [];
-        }
-        populateIndependentFilters();
-        renderMap();
-        document.getElementById('loaderOverlay').style.display = 'none';
-      })
-      .catch(err => {
-        alert("Error cargando los datos del mapa: " + err.message);
-        renderMap();
-        document.getElementById('loaderOverlay').style.display = 'none';
-      });
+    const script = document.createElement('script');
+    script.src = `${API_URL}?callback=cargarDatosMapa&t=${Date.now()}`;
+    script.onerror = function() {
+      alert("No se pudo conectar con Google Sheets. Verifica que el script esté publicado para Cualquier usuario.");
+      renderMap();
+      document.getElementById('loaderOverlay').style.display = 'none';
+    };
+    document.body.appendChild(script);
   };
 
   function zoomMap(delta) {
