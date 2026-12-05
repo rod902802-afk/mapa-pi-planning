@@ -885,16 +885,12 @@
       }
     });
 
-    const corr = document.getElementById('corridorCenter');
+  const corr = document.getElementById('corridorCenter');
     corr.innerHTML = `<span>ℹ️ MÓDULO INFO</span><span>☕ CAFÉ</span>`;
-    corr.appendChild(createRoomElement("2-01", "corridor-room", "Pasillo Central"));
-    corr.appendChild(createRoomElement("2-02", "corridor-room", "Pasillo Central"));
     corr.appendChild(createRoomElement("2-03", "corridor-room", "Pasillo Central"));
     corr.appendChild(createRoomElement("EA", "corridor-room zone-cds", "Escenario / Audio"));
     const fn = document.createElement('span'); fn.className = 'foro-box'; fn.textContent = 'FORO NORTE'; corr.appendChild(fn);
     const fs = document.createElement('span'); fs.className = 'foro-box'; fs.textContent = 'FORO SUR'; corr.appendChild(fs);
-    corr.appendChild(createRoomElement("2-04", "corridor-room", "Pasillo Central"));
-    corr.appendChild(createRoomElement("2-05", "corridor-room", "Pasillo Central"));
     const cafe2 = document.createElement('span'); cafe2.textContent = '☕ CAFÉ'; corr.appendChild(cafe2);
 
     renderIslandBlocks(FULL_PLAN.islandTopBlocks, 'islandTopStrip');
