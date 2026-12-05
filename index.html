@@ -436,13 +436,11 @@
     "1-27": "24", "1-10": "25", "1-07": "26", "1-05": "27", "1-04": "28"
   };
 
-  // FUNCIÓN INTELIGENTE PARA DIVIDIR MÚLTIPLES REPRESENTANTES EN UNA MISMA CELDA
   function parseRepresentantes(rawText) {
     if (!rawText) return [];
     const str = String(rawText).trim();
     if (!str || str.toLowerCase() === "sin representante") return [];
 
-    // 1. Si vienen separados por saltos de línea, comas, punto y coma, viñetas o barras
     if (/[\r\n,;|•\/]/.test(str)) {
       return str
         .split(/[\r\n,;|•\/]+/)
@@ -450,7 +448,6 @@
         .filter(Boolean);
     }
 
-    // 2. Si en el Excel vienen pegados con espacios en una sola línea (ej. 3 o 4 palabras por persona)
     const words = str.split(/\s+/).filter(Boolean);
     if (words.length >= 6) {
       const names = [];
@@ -583,22 +580,22 @@
       {
         type: "h-block", cols: 8,
         cells: [
-          { id: "D-09", cls: "", zone: "General" }, { id: "E-16", cls: "", zone: "General" },
+          { id: "D-09", cls: "zone-desop", zone: "Des Op" }, { id: "E-16", cls: "zone-desop", zone: "Des Op" },
           { id: "E-09", cls: "", zone: "General" }, { id: "F-21", cls: "zone-tienda", zone: "Tienda" },
           { id: "F-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-21", cls: "zone-digital", zone: "Dir. Digital" },
           { id: "G-14", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-21", cls: "zone-digital", zone: "Dir. Digital" },
 
-          { id: "D-10", cls: "", zone: "General" }, { id: "E-15", cls: "", zone: "General" },
+          { id: "D-10", cls: "zone-desop", zone: "Des Op" }, { id: "E-15", cls: "zone-desop", zone: "Des Op" },
           { id: "E-10", cls: "", zone: "General" }, { id: "F-20", cls: "zone-tienda", zone: "Tienda" },
           { id: "F-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-20", cls: "zone-digital", zone: "Dir. Digital" },
           { id: "G-15", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-20", cls: "zone-digital", zone: "Dir. Digital" },
 
-          { id: "D-11", cls: "", zone: "General" }, { id: "E-14", cls: "", zone: "General" },
+          { id: "D-11", cls: "zone-desop", zone: "Des Op" }, { id: "E-14", cls: "zone-desop", zone: "Des Op" },
           { id: "E-11", cls: "", zone: "General" }, { id: "F-19", cls: "zone-cds", zone: "CDS" },
           { id: "F-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-19", cls: "zone-digital", zone: "Dir. Digital" },
           { id: "G-16", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-19", cls: "zone-digital", zone: "Dir. Digital" },
 
-          { id: "D-12", cls: "", zone: "General" }, { id: "E-13", cls: "", zone: "General" },
+          { id: "D-12", cls: "zone-desop", zone: "Des Op" }, { id: "E-13", cls: "zone-desop", zone: "Des Op" },
           { id: "E-12", cls: "", zone: "General" }, { id: "F-18", cls: "zone-digital", zone: "Dir. Digital" },
           { id: "F-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "G-18", cls: "zone-digital", zone: "Dir. Digital" },
           { id: "G-17", cls: "zone-digital", zone: "Dir. Digital" }, { id: "H-18", cls: "zone-digital", zone: "Dir. Digital" }
@@ -704,7 +701,6 @@
     fillSelect('eqEpica', equipos.map(e => e.detalleSecundario), "");
     fillDatalist('eqDatalist', equipos.map(e => `${e.nombrePrincipal} (${e.sala})`));
 
-    // Desplegable de Representantes individuales (separados limpiamente)
     const allIndividualReps = acos.flatMap(a => a.representantesList);
     fillSelect('acoDireccion', acos.map(a => a.areaDireccion), "");
     fillSelect('acoRep', allIndividualReps, "");
@@ -774,7 +770,6 @@
     applyFilters();
   }
 
-  // CASCADA BIDIRECCIONAL PARA ACOS CON REPRESENTANTES INDIVIDUALES
   function onAcoDireccionChange() {
     const dirSel = document.getElementById('acoDireccion').value;
     const repPrev = document.getElementById('acoRep').value;
