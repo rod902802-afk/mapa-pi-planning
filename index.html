@@ -68,7 +68,7 @@
     .tab-btn.active-aco { background: #CA8A04; color: #FFFFFF; border-color: #CA8A04; box-shadow: 0 2px 6px rgba(202, 138, 4, 0.25); }
     .tab-btn.active-all { background: var(--coppel-navy); color: #FFFFFF; border-color: var(--coppel-navy); }
 
-    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end; }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; align-items: end; }
     .filter-group { display: flex; flex-direction: column; gap: 3px; }
     .filter-group label { font-size: 0.66rem; font-weight: 800; color: var(--coppel-navy); text-transform: uppercase; }
     select, input {
@@ -327,13 +327,19 @@
   <div class="controls-grid" id="panelFiltrosAco" style="display:none;">
     <div class="filter-group">
       <label for="acoDireccion">Dirección</label>
-      <select id="acoDireccion" onchange="onAcoDireccionChange()">
+      <select id="acoDireccion" onchange="onAcoFilterChange('DIR')">
         <option value="">Todas las Direcciones</option>
       </select>
     </div>
     <div class="filter-group">
+      <label for="acoCoord">Coordinadora</label>
+      <select id="acoCoord" onchange="onAcoFilterChange('COORD')">
+        <option value="">Todas las Coordinadoras</option>
+      </select>
+    </div>
+    <div class="filter-group">
       <label for="acoRep">Representante</label>
-      <select id="acoRep" onchange="onAcoRepChange()">
+      <select id="acoRep" onchange="onAcoFilterChange('REP')">
         <option value="">Todos los Representantes</option>
       </select>
     </div>
@@ -347,7 +353,7 @@
 
   <div class="controls-grid" id="panelFiltrosAll" style="display:none;">
     <div class="filter-group">
-      <label for="allSearchInput">Buscar Equipo, ACO o Herradura (Lista o Texto)</label>
+      <label for="allSearchInput">Buscar Equipo, ACO, Coordinadora o Herradura</label>
       <input type="text" id="allSearchInput" list="allDatalist" placeholder="Escribe o elige de la lista..." oninput="applyFilters()" onchange="applyFilters()">
       <datalist id="allDatalist"></datalist>
     </div>
@@ -635,6 +641,7 @@
       const raw = (response && response.registros) || [];
       EVENT_DATA = raw.map(item => ({
         ...item,
+        coordinadora: item.coordinadora || "",
         representantesList: item.tipo === "ACO" ? parseRepresentantes(item.detalleSecundario) : []
       }));
     }
@@ -703,6 +710,7 @@
 
     const allIndividualReps = acos.flatMap(a => a.representantesList);
     fillSelect('acoDireccion', acos.map(a => a.areaDireccion), "");
+    fillSelect('acoCoord', acos.map(a => a.coordinadora), "");
     fillSelect('acoRep', allIndividualReps, "");
     fillDatalist('acoDatalist', acos.map(a => `${a.nombrePrincipal} (${a.sala})`));
 
@@ -770,47 +778,46 @@
     applyFilters();
   }
 
-  function onAcoDireccionChange() {
-    const dirSel = document.getElementById('acoDireccion').value;
-    const repPrev = document.getElementById('acoRep').value;
+  // CASCADA DE 3 VÍAS PARA ACOs (DIRECCIÓN <-> COORDINADORA <-> REPRESENTANTE)
+  function onAcoFilterChange(changedField) {
     const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
+    let dirVal = document.getElementById('acoDireccion').value;
+    let coordVal = document.getElementById('acoCoord').value;
+    let repVal = document.getElementById('acoRep').value;
 
-    const repsFiltrados = acos
-      .filter(a => !dirSel || a.areaDireccion === dirSel)
+    // 1. Actualizar opciones de Dirección según Coordinadora y Representante
+    const dirsPool = acos
+      .filter(a => (!coordVal || a.coordinadora === coordVal) && (!repVal || a.representantesList.includes(repVal)))
+      .map(a => a.areaDireccion);
+    const uniqueDirs = Array.from(new Set(dirsPool.filter(Boolean)));
+    const nextDir = (changedField !== 'DIR' && !dirVal && uniqueDirs.length === 1 && (coordVal || repVal)) ? uniqueDirs[0] : dirVal;
+    fillSelect('acoDireccion', uniqueDirs, nextDir);
+    dirVal = document.getElementById('acoDireccion').value;
+
+    // 2. Actualizar opciones de Coordinadora según Dirección y Representante
+    const coordsPool = acos
+      .filter(a => (!dirVal || a.areaDireccion === dirVal) && (!repVal || a.representantesList.includes(repVal)))
+      .map(a => a.coordinadora);
+    const uniqueCoords = Array.from(new Set(coordsPool.filter(Boolean)));
+    const nextCoord = (changedField !== 'COORD' && !coordVal && uniqueCoords.length === 1 && (dirVal || repVal)) ? uniqueCoords[0] : coordVal;
+    fillSelect('acoCoord', uniqueCoords, nextCoord);
+    coordVal = document.getElementById('acoCoord').value;
+
+    // 3. Actualizar opciones de Representante según Dirección y Coordinadora
+    const repsPool = acos
+      .filter(a => (!dirVal || a.areaDireccion === dirVal) && (!coordVal || a.coordinadora === coordVal))
       .flatMap(a => a.representantesList);
+    fillSelect('acoRep', repsPool, repVal);
+    repVal = document.getElementById('acoRep').value;
 
-    fillSelect('acoRep', repsFiltrados, repPrev);
-
-    const repActual = document.getElementById('acoRep').value;
+    // 4. Actualizar sugerencias del buscador de texto
     const subset = acos.filter(a =>
-      (!dirSel || a.areaDireccion === dirSel) &&
-      (!repActual || a.representantesList.includes(repActual))
+      (!dirVal || a.areaDireccion === dirVal) &&
+      (!coordVal || a.coordinadora === coordVal) &&
+      (!repVal || a.representantesList.includes(repVal))
     );
     fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
-    applyFilters();
-  }
 
-  function onAcoRepChange() {
-    const repSel = document.getElementById('acoRep').value;
-    const dirPrev = document.getElementById('acoDireccion').value;
-    const acos = EVENT_DATA.filter(d => d.tipo === "ACO");
-
-    if (repSel) {
-      const dirsDeEseRep = Array.from(new Set(
-        acos.filter(a => a.representantesList.includes(repSel)).map(a => a.areaDireccion).filter(Boolean)
-      ));
-      const dirDestino = dirsDeEseRep.length === 1 ? dirsDeEseRep[0] : dirPrev;
-      fillSelect('acoDireccion', dirsDeEseRep, dirDestino);
-    } else {
-      fillSelect('acoDireccion', acos.map(a => a.areaDireccion), dirPrev);
-    }
-
-    const dirActual = document.getElementById('acoDireccion').value;
-    const subset = acos.filter(a =>
-      (!dirActual || a.areaDireccion === dirActual) &&
-      (!repSel || a.representantesList.includes(repSel))
-    );
-    fillDatalist('acoDatalist', subset.map(a => `${a.nombrePrincipal} (${a.sala})`));
     applyFilters();
   }
 
@@ -885,7 +892,7 @@
       }
     });
 
-  const corr = document.getElementById('corridorCenter');
+    const corr = document.getElementById('corridorCenter');
     corr.innerHTML = `<span>ℹ️ MÓDULO INFO</span><span>☕ CAFÉ</span>`;
     corr.appendChild(createRoomElement("2-03", "corridor-room", "Pasillo Central"));
     corr.appendChild(createRoomElement("EA", "corridor-room zone-cds", "Escenario / Audio"));
@@ -914,12 +921,15 @@
 
     let secHtml = "";
     if (isAco) {
+      const coordText = t.coordinadora || "Sin coordinadora";
+      secHtml += `<div class="team-meta">👩‍💼 <b>Coordinadora:</b> ${coordText}</div>`;
+
       if (t.representantesList && t.representantesList.length > 1) {
         const lis = t.representantesList.map(r => `<li>${r}</li>`).join('');
-        secHtml = `<div class="team-meta">🎯 <b>Representantes (${t.representantesList.length}):</b><ul class="rep-list">${lis}</ul></div>`;
+        secHtml += `<div class="team-meta">🎯 <b>Representantes (${t.representantesList.length}):</b><ul class="rep-list">${lis}</ul></div>`;
       } else {
         const singleRep = (t.representantesList && t.representantesList[0]) || t.detalleSecundario;
-        secHtml = `<div class="team-meta">🎯 <b>Representante:</b> ${singleRep}</div>`;
+        secHtml += `<div class="team-meta">🎯 <b>Representante:</b> ${singleRep}</div>`;
       }
     } else {
       secHtml = `<div class="team-meta">🎯 <b>Épica:</b> ${t.detalleSecundario}</div>`;
@@ -988,20 +998,23 @@
       }
     } else if (activeMode === "ACO") {
       const dirVal = document.getElementById('acoDireccion').value.toLowerCase();
+      const coordVal = document.getElementById('acoCoord').value.toLowerCase();
       const repVal = document.getElementById('acoRep').value;
       const rawSearch = document.getElementById('acoSearchInput').value.toLowerCase().trim();
       const cleanSearch = rawSearch.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
-      isFiltering = Boolean(dirVal || repVal || cleanSearch);
+      isFiltering = Boolean(dirVal || coordVal || repVal || cleanSearch);
       if (isFiltering) {
         matched = EVENT_DATA.filter(item =>
           item.tipo === "ACO" &&
           (!dirVal || item.areaDireccion.toLowerCase() === dirVal) &&
+          (!coordVal || (item.coordinadora && item.coordinadora.toLowerCase() === coordVal)) &&
           (!repVal || item.representantesList.includes(repVal)) &&
           (!cleanSearch ||
             item.nombrePrincipal.toLowerCase().includes(cleanSearch) ||
             item.sala.toLowerCase().includes(cleanSearch) ||
             item.areaDireccion.toLowerCase().includes(cleanSearch) ||
+            (item.coordinadora && item.coordinadora.toLowerCase().includes(cleanSearch)) ||
             item.representantesList.some(r => r.toLowerCase().includes(cleanSearch)))
         );
       }
@@ -1015,6 +1028,7 @@
           item.sala.toLowerCase().includes(cleanSearch) ||
           item.areaDireccion.toLowerCase().includes(cleanSearch) ||
           item.detalleSecundario.toLowerCase().includes(cleanSearch) ||
+          (item.coordinadora && item.coordinadora.toLowerCase().includes(cleanSearch)) ||
           (item.representantesList && item.representantesList.some(r => r.toLowerCase().includes(cleanSearch)))
         );
       }
@@ -1065,6 +1079,7 @@
     document.getElementById('eqEpica').value = "";
     document.getElementById('eqSearchInput').value = "";
     document.getElementById('acoDireccion').value = "";
+    document.getElementById('acoCoord').value = "";
     document.getElementById('acoRep').value = "";
     document.getElementById('acoSearchInput').value = "";
     document.getElementById('allSearchInput').value = "";
